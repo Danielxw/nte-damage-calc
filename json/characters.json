@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "character": {
+    "id": 1036,
+    "name": "残虹",
+    "codename": "Zankou",
+    "element": "咒",
+    "attributes": [
+      "咒"
+    ],
+    "rarity": "S",
+    "arcType": "气态弧盘",
+    "level": 80,
+    "baseStats": {
+      "hp": 15514,
+      "atk": 660,
+      "def": 909
+    },
+    "defaultPanel": {
+      "critRate": 0.05,
+      "critDamage": 0.5,
+      "baseFusionStrength": 0
+    },
+    "passiveEffects": [
+      {
+        "name": "殷红幻景",
+        "stat": "fusionFlat",
+        "value": 100
+      }
+    ],
+    "passives": [
+      {
+        "name": "暮落残阳",
+        "desc": "「浊燃」可叠加至 3 层；全队对浊燃目标施加持续伤害时，由残虹追加 1 层浊燃。"
+      },
+      {
+        "name": "殷红幻景",
+        "desc": "战斗开始时环合值 100（30 秒冷却，单场一次）；残虹在队时自身环合强度 +100。"
+      }
+    ],
+    "hunt": {
+      "name": "狩",
+      "damageBonus": 0.25,
+      "awakenedDamageBonus": 0.4
+    },
+    "delusion": {
+      "name": "惑",
+      "dotCritDamage": 0.25,
+      "awakenedDotCritDamage": 0.5
+    },
+    "driveSpecial": {
+      "type": 3,
+      "stat": "critDamage",
+      "value": 0.16,
+      "label": "每装配一个Ⅲ型驱动，暴击伤害 +16%"
+    },
+    "maxBondBonus": {
+      "stat": "critRate",
+      "value": 0.04,
+      "label": "角色满级好感度"
+    },
+    "defaultBuild": {
+      "arcId": "ravenous_blade",
+      "arcLevel": 80,
+      "arcRefinement": 1,
+      "moduleSetId": "true_red_butterfly",
+      "setStacks": 6,
+      "cassetteMainId": "elementalBonus",
+      "affixTotals": []
+    }
+  },
+  "levelTable": {
+    "hp": [
+      1280,
+      1382,
+      1485,
+      1587,
+      1690,
+      1792,
+      1894,
+      1997,
+      2099,
+      2202,
+      2304,
+      2406,
+      2509,
+      2611,
+      2714,
+      2816,
+      2918,
+      3021,
+      3123,
+      3226
+    ],
+    "atk": [
+      83,
+      87,
+      91,
+      95,
+      100,
+      104,
+      108,
+      112,
+      116,
+      120,
+      125,
+      129,
+      133,
+      137,
+      141,
+      145,
+      149,
+      154,
+      158,
+      162
+    ],
+    "def": [
+      75,
+      81,
+      87,
+      93,
+      99,
+      105,
+      111,
+      117,
+      123,
+      129,
+      135,
+      141,
+      147,
+      153,
+      159,
+      165,
+      171,
+      177,
+      183,
+      189
+    ],
+    "max": {
+      "hp": 15514,
+      "atk": 660,
+      "def": 909
+    }
+  },
+  "awakening": [
+    {
+      "level": 1,
+      "name": "瞳中深渊",
+      "effects": [],
+      "extra": "「狩」「惑」常驻；狩增伤提升至 40%，惑 DOT 暴伤提升至 50%；现实普攻/变轨也能扩散 DOT。"
+    },
+    {
+      "level": 2,
+      "name": "渊底之吻",
+      "effects": [],
+      "extra": "参与环合触发「浊燃」或「覆纹」时积累「蓄焰」，下一次焚天烬灭舞最终伤害 +150%（最多 1 层）。"
+    },
+    {
+      "level": 3,
+      "name": "吻痕窥梦",
+      "effects": [],
+      "extra": "「狩」抗打断 +50%；「惑」每秒回复最大生命 4%（生存向）。"
+    },
+    {
+      "level": 4,
+      "name": "梦魇生花",
+      "effects": [],
+      "extra": "焚天烬灭舞可释放时立即激活血宴入梦时；「蓄焰」同样作用于血宴入梦时。"
+    },
+    {
+      "level": 5,
+      "name": "花开见血",
+      "effects": [],
+      "extra": "强化绯影闪首次命中可倾陷目标时必定使其倾陷；残虹在队时全队倾陷伤害 +300%。"
+    },
+    {
+      "level": 6,
+      "name": "血染双瞳",
+      "effects": [],
+      "extra": "「灭」最后一段按目标所有 DOT 总层数，每层伤害 +12%，上限 240%（20 层）。"
+    }
+  ],
+  "resonance": [
+    {
+      "level": 3,
+      "name": "猩红盛宴",
+      "effects": [],
+      "extra": "普攻/变轨/终结/援护技能等级 +1（上限 11）；血宴入梦时与焚天烬灭舞倍率 +20%。"
+    },
+    {
+      "level": 6,
+      "name": "鸩火灼心",
+      "effects": [
+        {
+          "stat": "attackPercent",
+          "value": 0.4,
+          "note": "造成伤害后攻击力 +40%（20 秒，可刷新）"
+        }
+      ],
+      "extra": "击败浊燃状态敌人后 60 秒内，施加 DOT 立即使浊燃达上限。"
+    }
+  ],
+  "extinguishMaxDotStacks": 20
+}

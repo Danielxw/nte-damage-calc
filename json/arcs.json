@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "arcs": [
+    {
+      "id": "ravenous_blade",
+      "name": "噬心诡刃（专武）",
+      "subStatLabel": "暴击率",
+      "levelTable": {
+        "earlyAtk": [
+          37,
+          42,
+          46,
+          51,
+          56,
+          61,
+          66,
+          70,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          114,
+          118,
+          123,
+          154
+        ],
+        "atk": [
+          [
+            20,
+            154
+          ],
+          [
+            30,
+            227
+          ],
+          [
+            40,
+            301
+          ],
+          [
+            50,
+            374
+          ],
+          [
+            60,
+            448
+          ],
+          [
+            70,
+            522
+          ],
+          [
+            80,
+            570
+          ]
+        ],
+        "subStat": [
+          [
+            1,
+            0.096
+          ],
+          [
+            20,
+            0.12
+          ],
+          [
+            30,
+            0.144
+          ],
+          [
+            40,
+            0.168
+          ],
+          [
+            50,
+            0.192
+          ],
+          [
+            60,
+            0.216
+          ],
+          [
+            70,
+            0.24
+          ],
+          [
+            80,
+            0.24
+          ]
+        ],
+        "subStatName": "critRate"
+      },
+      "refinements": {
+        "1": {
+          "effects": [
+            {
+              "stat": "critRate",
+              "value": 0.16,
+              "note": "R1 暴击率 +16%"
+            },
+            {
+              "stat": "critDamage",
+              "value": 0.63,
+              "note": "R1 咒伤叠 7 层 × 9% = 63% 暴伤"
+            }
+          ]
+        },
+        "2": {
+          "effects": [
+            {
+              "stat": "critRate",
+              "value": 0.2,
+              "note": "R2 暴击率 +20%"
+            },
+            {
+              "stat": "critDamage",
+              "value": 0.7875,
+              "note": "R2 咒伤叠 7 层 × 11.25% = 78.75% 暴伤"
+            }
+          ]
+        },
+        "3": {
+          "effects": [
+            {
+              "stat": "critRate",
+              "value": 0.24,
+              "note": "R3 暴击率 +24%"
+            },
+            {
+              "stat": "critDamage",
+              "value": 0.945,
+              "note": "R3 咒伤叠 7 层 × 13.5% = 94.5% 暴伤"
+            }
+          ]
+        },
+        "4": {
+          "effects": [
+            {
+              "stat": "critRate",
+              "value": 0.28,
+              "note": "R4 暴击率 +28%"
+            },
+            {
+              "stat": "critDamage",
+              "value": 1.1025,
+              "note": "R4 咒伤叠 7 层 × 15.75% = 110.25% 暴伤"
+            }
+          ]
+        },
+        "5": {
+          "effects": [
+            {
+              "stat": "critRate",
+              "value": 0.32,
+              "note": "R5 暴击率 +32%"
+            },
+            {
+              "stat": "critDamage",
+              "value": 1.26,
+              "note": "R5 咒伤叠 7 层 × 18% = 126% 暴伤"
+            }
+          ]
+        }
+      },
+      "note": "S 级气态弧盘，残虹专属。满层暴伤按 7 层计入；持续 15 秒。"
+    },
+    {
+      "id": "careful_head",
+      "name": "当心头顶（A 级替代）",
+      "subStatLabel": "暴击伤害",
+      "levelTable": {
+        "earlyAtk": null,
+        "atk": [
+          [
+            1,
+            31
+          ],
+          [
+            20,
+            129
+          ],
+          [
+            30,
+            190
+          ],
+          [
+            40,
+            251
+          ],
+          [
+            50,
+            312
+          ],
+          [
+            60,
+            373
+          ],
+          [
+            70,
+            435
+          ],
+          [
+            80,
+            475
+          ]
+        ],
+        "subStat": [
+          [
+            1,
+            0.16
+          ],
+          [
+            20,
+            0.2
+          ],
+          [
+            30,
+            0.24
+          ],
+          [
+            40,
+            0.28
+          ],
+          [
+            50,
+            0.32
+          ],
+          [
+            60,
+            0.36
+          ],
+          [
+            70,
+            0.4
+          ],
+          [
+            80,
+            0.4
+          ]
+        ],
+        "subStatName": "critDamage"
+      },
+      "refinements": {
+        "1": {
+          "effects": [
+            {
+              "stat": "attackPercent",
+              "value": 0.1,
+              "note": "R1 变轨后攻击力 +10%（延滞/浸染另计）"
+            }
+          ]
+        },
+        "2": {
+          "effects": [
+            {
+              "stat": "attackPercent",
+              "value": 0.12,
+              "note": "R2 +12%"
+            }
+          ]
+        },
+        "3": {
+          "effects": [
+            {
+              "stat": "attackPercent",
+              "value": 0.14,
+              "note": "R3 +14%"
+            }
+          ]
+        },
+        "4": {
+          "effects": [
+            {
+              "stat": "attackPercent",
+              "value": 0.16,
+              "note": "R4 +16%"
+            }
+          ]
+        },
+        "5": {
+          "effects": [
+            {
+              "stat": "attackPercent",
+              "value": 0.18,
+              "note": "R5 +18%"
+            }
+          ]
+        }
+      },
+      "note": "A 级气态弧盘；副词条暴击伤害。"
+    },
+    {
+      "id": "none",
+      "name": "未装备弧盘",
+      "baseAttack": 0,
+      "effects": [],
+      "note": "仅用于对照。"
+    }
+  ]
+}
