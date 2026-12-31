@@ -13,6 +13,7 @@
     "resistanceWeakness": 0.16,
     "resistanceNormal": 0.20,
     "resistanceEmptyArmor": 0.28,
+    "abyssRules": "轨外之境：节理环线无弱点（0% / 其余 20%）；特别路线弱点 10% / 其余 30%；防御 540+6×等级（视同低 10 级）",
     "weaknessRule": "伤害属性跟随角色属性；与怪物 weakness 相同则取 weaknessResistance，否则取 normalResistance"
   },
   "presets": [
@@ -47,6 +48,16 @@
       "confidence": "中（等级/防御按通用式推定）"
     },
     {
+      "id": "generic_80",
+      "name": "通用 80 级敌人（大世界）",
+      "level": 80,
+      "baseDefense": 1080,
+      "weakness": null,
+      "weaknessResistance": 0.20,
+      "normalResistance": 0.20,
+      "confidence": "高（游戏资料 1.5.4 通用式 600+6×80 = 1080，全属性 20%）"
+    },
+    {
       "id": "generic_90",
       "name": "通用 90 级敌人",
       "level": 90,
@@ -55,6 +66,16 @@
       "weaknessResistance": 0.20,
       "normalResistance": 0.20,
       "confidence": "中（NGA / yuanaruru 通用规则）"
+    },
+    {
+      "id": "abyss_90",
+      "name": "轨外之境（深渊）Lv.90 · 节理环线",
+      "level": 90,
+      "baseDefense": 1080,
+      "weakness": null,
+      "weaknessResistance": 0.20,
+      "normalResistance": 0.20,
+      "confidence": "中（游戏资料 1.5.4：防御 540+6×90=1080 视同低 10 级；节理环线无弱点 20%；特别路线另为 10%/30%）"
     }
   ]
 }
