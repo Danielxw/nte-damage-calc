@@ -8,6 +8,7 @@ export let DRIVE_GRID_CELLS, DRIVE_TYPES, DRIVE_SHAPES, DRIVE_MAIN_STATS_BY_TYPE
 export let DRIVE_SUB_MAX_GOLD_3, DRIVE_SPECIAL_EFFECTS, DRIVE_TOTAL_STATS;
 export let OTHER_BUFF_PRESETS, ANOMALY_FURNITURE, PUKA_TRAINING_LEVELS, PUKA_STAT_LABELS;
 export let TARGET_PRESETS, SKILL_SEGMENTS;
+export let MULTIPLIER_MODIFIERS;
 
 export async function initData() {
   let bundle;
@@ -49,6 +50,7 @@ export async function initData() {
   PUKA_STAT_LABELS = bundle.puka.statLabels;
   TARGET_PRESETS = bundle.monsters.presets;
   SKILL_SEGMENTS = bundle.skills;
+  MULTIPLIER_MODIFIERS = bundle.skills.multiplierModifiers || [];
 }
 
 export const CUSTOM_STAT_OPTIONS = [

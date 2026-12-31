@@ -11,6 +11,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI","M
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
 header h1{margin:0;font-size:18px}
 header h1 span{color:var(--accent)}
+.char-name{color:var(--accent)}
 .sub{color:var(--muted);font-size:12px}
 main{max-width:1500px;margin:0 auto;padding:16px 22px 60px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
@@ -21,14 +22,41 @@ section.full{grid-column:1 / -1}
 .tag.fixed{color:var(--accent2);border-color:#2a4b68}
 .tag.random{color:var(--warn);border-color:#5a4526}
 .tag.toggle{color:var(--ok);border-color:#285540}
+.src-details{margin-top:auto}
+.src-details summary{color:var(--muted);font-size:11px;font-weight:400}
+.src-details .zsrc{margin-top:6px}
+details[open] summary{margin-bottom:4px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}
 label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.key-label{color:var(--text);font-weight:600}
 input,select,button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 input[type=number]{width:100%}
 input[type=checkbox]{width:auto;accent-color:var(--accent)}
 button{cursor:pointer}
 button.primary{background:var(--accent);border-color:var(--accent);color:#12080d;font-weight:600}
 button.ghost:hover{border-color:var(--accent2)}
+/* 控件视觉增强：明显边框 + 自定义下拉箭头 + 聚焦高亮 */
+select{
+  appearance:none;-webkit-appearance:none;
+  background-color:#fbfaf7;
+  border:1px solid #bdb7aa;
+  padding:6px 28px 6px 9px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235b6472' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+  transition:border-color .15s,box-shadow .15s;
+}
+select:hover{border-color:#8f98a6;background-color:#fff}
+select:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,127,209,.16)}
+input[type=number]{background:#fbfaf7;border:1px solid #cfc9bd;transition:border-color .15s,box-shadow .15s}
+input[type=number]:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,127,209,.16)}
+button.ghost{border:1px solid #c9c3b6;background:#fff}
+button.ghost:hover{border-color:var(--accent2);background:#f5f9ff}
+details summary{list-style:none;cursor:pointer;color:var(--accent2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid #c9c3b6;border-radius:6px;background:#fff}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'▸';color:var(--accent2);font-size:12px;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.src-details summary{padding:2px 6px;background:transparent;border-color:transparent}
+.src-details summary:hover{border-color:#d8d2c6;background:#faf9f6}
 .note{color:var(--muted);font-size:12px}
 .check-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}
 .check-item{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
@@ -43,8 +71,13 @@ button.ghost:hover{border-color:var(--accent2)}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:12px}
 .chip.on{border-color:#2f6b4d;color:var(--ok)}
 .chip.arc{border-color:#2a4b68;color:var(--accent2)}
+.readonly-list .chip.on,.readonly-list .chip.arc{color:var(--text);font-weight:700}
+.check-item b,.check-item>span{color:var(--text);font-weight:700}
+.check-item .sub{color:var(--muted);font-weight:400}
+.section-sub,.puka-box>label>span{color:var(--text);font-weight:700}
+.puka-layout label,.check-list>label>span{color:var(--text);font-weight:600}
 .zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
-#overview-cards{grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch}
+#overview-cards{grid-template-columns:1.15fr 1.5fr 1.4fr 1.4fr 1.05fr 1.05fr .72fr .72fr;align-items:stretch}
 #overview-cards .zone{display:flex;flex-direction:column;min-height:200px}
 #overview-cards .zone .zsrc{flex-direction:column;align-items:flex-start}
 #overview-cards .zone .zval{font-size:20px;margin:4px 0}
@@ -53,8 +86,11 @@ button.ghost:hover{border-color:var(--accent2)}
 .base-lines b{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
 @media (max-width:1100px){#overview-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .zone{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
-.zone .zname{color:var(--muted);font-size:12px}
-.zone .zval{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.zone .zname{color:var(--text);font-weight:600;font-size:13px}
+.zone .zval{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.base-lines div span{color:var(--text);font-weight:600}
+.base-lines b{font-weight:700}
+.affix-two-row .check-item span{color:var(--text);font-weight:600}
 .zone .zsrc{margin-top:4px;display:flex;flex-wrap:wrap;gap:3px}
 .zone .zsrc small{background:#faf9f6;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted);font-size:11px}
 .big-result{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#ffe8f0,#fffdf5);border:1px solid #f0b6cc;border-radius:8px;margin-bottom:10px}
@@ -98,6 +134,9 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .hit-row span{color:var(--muted);width:48px}
 .hit-row b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--text)}
 .hit-row small{color:var(--muted);font-size:11px;margin-left:auto}
+.hit-row input{max-width:170px;margin-left:0;padding:3px 7px;font-size:13px}
+#back-to-top{position:fixed;right:16px;bottom:16px;z-index:50;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent2);font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none}
+#back-to-top.show{display:block}
 @media (max-width:1100px){main{grid-template-columns:1fr}.cassette-layout{grid-template-columns:1fr}}
 @media (max-width:640px){
   header{flex-wrap:wrap;padding:10px 12px;gap:8px}
@@ -105,7 +144,16 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   main{padding:10px 10px 40px;gap:10px}
   section{padding:10px 11px}
   .sec-head h2{font-size:14px}
-  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:1fr}
+  .row>div{grid-column:1 / -1;min-width:0}
+  select,input[type=number]{white-space:normal;overflow-wrap:anywhere}
+  /* 手机端阅读顺序：角色档案 & 弧盘 → 空幕 → 被动与命座 / 其他增益 → 技能与伤害 */
+  main>section:nth-of-type(3){order:2}
+  main>section:nth-of-type(2){order:3}
+  main>section:nth-of-type(4){order:4}
+  main>section:nth-of-type(5){order:5}
+  main>section.full:first-of-type{order:1}
+  main>section.full:last-of-type{order:6}
   .check-list,#other-buffs,#furniture-list,#drive-type-counts .check-list{grid-template-columns:1fr}
   .check-item{flex-wrap:wrap}
   .check-item input[type=number]{width:70px}
@@ -126,7 +174,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <body>
 <header>
   <div>
-    <h1><span>残虹</span> · 单角色伤害状态评估器 <small class="tag">原型</small></h1>
+    <h1><span>角色伤害计算器</span></h1>
     <div class="sub">左栏总览占整屏 · 角色档案与弧盘合并 · 空幕卡带/驱动块/属性汇总并列 · 所有词条实时联动</div>
   </div>
   <div class="actions">
@@ -138,59 +186,62 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <main>
   <!-- 第一屏：当前角色总览（整屏宽度，卡片式紧凑排布） -->
   <section class="full">
-    <div class="sec-head"><h2>当前角色总览 <span class="tag fixed">最终面板</span></h2><span class="sub">残虹 · 随勾选与数值实时变化</span></div>
+    <div class="sec-head"><h2>角色总览·<span class="char-name" id="overview-char">残虹</span></h2><span class="sub">随勾选与数值实时变化</span></div>
     <div class="zones" id="overview-cards"></div>
     <div class="note" id="level-template-note" style="margin-top:8px"></div>
   </section>
 
   <!-- 第二屏：空幕（左）与 角色档案+弧盘（右） -->
   <section>
-    <div class="sec-head"><h2>空幕 <span class="tag random">玩家随机刷取</span></h2><span class="sub">卡带 + 驱动块（均金色 Lv.20 满级）</span></div>
+    <div class="sec-head"><h2>空幕</h2><span class="sub">卡带 + 驱动块（均金色 Lv.20 满级）</span></div>
     <div class="cassette-layout">
       <div>
         <div class="section-sub">卡带</div>
         <div class="row">
-          <div style="grid-column:1 / -1"><label>卡带套装（决定所需 4 个驱动块样式）</label><select id="module-set"></select></div>
+          <div style="grid-column:1 / -1"><label class="key-label">卡带套装（决定所需 4 个驱动块样式）</label><select id="module-set"></select></div>
         </div>
         <div class="readonly-list" id="set-effects"></div>
         <div class="row" style="margin-top:10px">
-          <div><label>卡带主词条</label><select id="cassette-main"></select></div>
-          <div><label>主词条数值</label><input id="cassette-main-value" type="number" step="0.1"></div>
+          <div><label class="key-label">卡带主词条</label><select id="cassette-main"></select></div>
+          <div><label class="key-label">主词条数值</label><input id="cassette-main-value" type="number" step="0.1"></div>
         </div>
-        <div class="section-sub">空幕属性汇总（勾选已有词条，直接填写总值）</div>
+        <div class="section-sub">空幕界面「属性详情」总值</div>
         <div class="affix-two-row" id="affix-totals"></div>
       </div>
       <div>
-        <div class="section-sub">驱动块（5×5 驱动盘拼装 20 格）</div>
-        <div class="grid-preview" id="drive-grid"></div>
-        <div class="note" id="drive-grid-note"></div>
-        <div class="actions" style="margin-top:8px"><button id="drive-refill-btn" class="ghost" type="button">重新自动填充（最大化Ⅲ型）</button></div>
-        <details style="margin-top:8px">
-          <summary>手动指定各样式数量（可选，覆盖自动填充）</summary>
-          <div class="row" id="drive-type-counts" style="margin-top:8px"></div>
+        <details id="drive-details">
+          <summary>驱动块</summary>
+          <div class="grid-preview" id="drive-grid"></div>
+          <div class="note" id="drive-grid-note"></div>
+          <div class="actions" style="margin-top:8px"><button id="drive-refill-btn" class="ghost" type="button">重新自动填充（最大化Ⅲ型）</button></div>
+          <details style="margin-top:8px">
+            <summary>手动指定各样式数量（可选，覆盖自动填充）</summary>
+            <div class="row" id="drive-type-counts" style="margin-top:8px"></div>
+          </details>
         </details>
+        <div class="note" id="drive-summary" style="margin-top:8px"></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><h2>角色档案 & 弧盘 <span class="tag fixed">官方基础数据 / 固定持有</span></h2><span class="sub" id="char-id">1036 · Zankou</span></div>
+    <div class="sec-head"><h2>角色档案 & 弧盘</h2></div>
     <div class="row">
-      <div><label>角色等级（0、10…80）</label><select id="char-level"></select></div>
-      <div><label>已选命座数</label><div id="awakening-count" class="sub" style="padding:5px 0">0 觉</div></div>
-      <div><label>共鸣等级</label><select id="resonance-level"></select></div>
+      <div><label class="key-label">角色等级（0、10…80）</label><select id="char-level"></select></div>
+      <div><label class="key-label">已选命座数</label><div id="awakening-count" style="padding:5px 0;font-weight:700;color:var(--text)">0 觉</div></div>
+      <div><label class="key-label">共鸣等级</label><select id="resonance-level"></select></div>
     </div>
-    <label>三类技能等级（各 1–10；共鸣 3 时 +1 级，标注 11）</label>
+    <label class="key-label">三类技能等级（各 1–10；共鸣 3 时 +1 级，标注 11）</label>
     <div class="row">
-      <div><label>普通攻击</label><select id="level-normal"></select><span id="bonus-normal" class="bonus-tag"></span></div>
-      <div><label>角色技能（变轨）</label><select id="level-skill"></select><span id="bonus-skill" class="bonus-tag"></span></div>
-      <div><label>大招（极轨终结）</label><select id="level-ultimate"></select><span id="bonus-ultimate" class="bonus-tag"></span></div>
+      <div><label class="key-label">普通攻击</label><select id="level-normal"></select><span id="bonus-normal" class="bonus-tag"></span></div>
+      <div><label class="key-label">角色技能（变轨）</label><select id="level-skill"></select><span id="bonus-skill" class="bonus-tag"></span></div>
+      <div><label class="key-label">大招（极轨终结）</label><select id="level-ultimate"></select><span id="bonus-ultimate" class="bonus-tag"></span></div>
     </div>
     <hr>
     <div class="row">
-      <div style="grid-column:1 / -1"><label>已持有弧盘</label><select id="arc-select"></select></div>
-      <div><label>弧盘等级（0、10…80）</label><select id="arc-level"></select></div>
-      <div><label>精炼次数 R（1–5）</label><input id="arc-refinement" type="number" min="1" max="5" value="1"></div>
+      <div style="grid-column:1 / -1"><label class="key-label">已持有弧盘</label><select id="arc-select"></select></div>
+      <div><label class="key-label">弧盘等级（0、10…80）</label><select id="arc-level"></select></div>
+      <div><label class="key-label">精炼次数 R（1–5）</label><input id="arc-refinement" type="number" min="1" max="5" value="1"></div>
     </div>
     <div class="note" id="arc-note"></div>
     <div class="readonly-list" id="arc-effects" style="margin-top:6px"></div>
@@ -199,22 +250,27 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 
   <!-- 第三屏：被动与命座 与 其他增益 -->
   <section>
-    <div class="sec-head"><h2>被动与命座 <span class="tag toggle">自选命座</span></h2><span class="sub">异环可任意单独勾选</span></div>
+    <div class="sec-head"><h2>被动与命座 <span class="tag toggle">自选命座</span></h2></div>
     <label>角色被动（常驻）</label>
     <div class="readonly-list" id="awakening-list"></div>
     <label style="margin-top:8px">自选命座 1–6（不必按顺序）</label>
     <div class="check-list" id="awakening-toggles"></div>
     <label style="margin-top:8px">共鸣（3 / 6）</label>
     <div class="check-list" id="resonance-toggles"></div>
-    <label style="margin-top:10px">残虹机制（Wiki 口径；2 觉「蓄焰」按勾选生效，6 觉「灭」默认按满 DOT <b>20 层</b>＝+240% 计入）</label>
+    <label style="margin-top:10px">残虹机制（6 觉「灭」仅作用于「强化离魂错」，默认按满 DOT <b>20 层</b>＝+240% 计入）</label>
     <div class="check-list" style="margin-bottom:8px">
       <label class="check-item"><input id="mech-hunt" type="checkbox"><span>「狩」（增伤）</span></label>
       <label class="check-item"><input id="mech-delusion" type="checkbox"><span>「惑」（DOT 暴伤）</span></label>
-      <label class="check-item"><input id="mech-fusion" type="checkbox"><span>有环合（环合值 / 浸染）</span></label>
-      <label class="check-item"><input id="mech-flame" type="checkbox"><span>2 觉「蓄焰」（+150%）</span></label>
-      <label class="check-item"><input id="mech-turbid" type="checkbox"><span>已触发浊燃（套装条件）</span></label>
+      <div class="check-item" id="mech-fusion-wrap" style="flex-wrap:wrap">
+        <label class="check-item" style="border:0;padding:0;margin:0"><input id="mech-fusion" type="checkbox"><span>有环合（浸染易伤区）</span></label>
+        <details style="flex-basis:100%"><summary>说明</summary><small class="sub">开启后浸染易伤区按环合强度生效（1.2 × (1+0.2H/(180+H))，环合强度含空幕/噗卡/被动·殷红幻景 +100）；关闭则该乘区 = 1，仅影响本根伤害，不等于是否触发浊燃。</small></details>
+      </div>
+      <div class="check-item" id="mech-turbid-wrap" style="flex-wrap:wrap">
+        <label class="check-item" style="border:0;padding:0;margin:0"><input id="mech-turbid" type="checkbox"><span>已触发浊燃（套装条件）</span></label>
+        <details style="flex-basis:100%"><summary>说明</summary><small class="sub">敌人身上存在「浊燃」时，用于判定卡带 4 件效果中「暗星 / 浊燃」等条件分支（如迪亚波罗斯 4 件）；与「有环合」是两个独立条件。</small></details>
+      </div>
     </div>
-    <div class="note">注：攻击力 +40% 来自「共鸣 6 · 鸩火灼心」，不是觉醒 6；觉醒 6「血染双瞳」默认按满 DOT 20 层（每层 +12%，上限 +240%）计入。</div>
+    <div class="note">注：攻击力 +40% 来自「共鸣 6 · 鸩火灼心」，不是觉醒 6；觉醒 6「血染双瞳」仅作用于「强化离魂错」最后一段。</div>
   </section>
 
   <section>
@@ -251,7 +307,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 
   <!-- 技能与实测 + 单角色伤害状态（放在一起） -->
   <section class="full">
-    <div class="sec-head"><h2>技能与实测 & 单角色伤害状态 <span class="tag fixed">倍率来自官方 1~13 级表</span></h2><span class="sub" id="segment-count"></span></div>
+    <div class="sec-head"><h2>技能与实测 & 单角色伤害状态</h2><span class="sub" id="segment-count"></span></div>
     <div class="cassette-layout">
       <div>
         <div class="section-sub">目标环境（常规量 / 常量，固定预设即可）</div>
@@ -263,15 +319,17 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
         <div class="section-sub" style="margin-top:14px">技能段与实测跳字</div>
         <div class="row">
           <div style="grid-column:1 / -1"><label>技能段（按普通攻击 / 角色技能 / 大招分组）</label><select id="segment-select"></select></div>
-          <div><label>暴击</label><label class="check-item" style="margin-top:2px"><input id="skill-critical" type="checkbox" checked><span>本次暴击</span></label></div>
+          <div><label>暴击 / 环合</label><div class="check-list" style="margin-top:2px"><label class="check-item"><input id="skill-critical" type="checkbox" checked><span>本次暴击</span></label><label class="check-item"><input id="ring-triggered" type="checkbox"><span>触发环合（积累蓄焰）</span></label></div></div>
           <div><label>实测显示伤害（可选）</label><input id="skill-observed" type="number" min="0" placeholder="游戏跳字"></div>
           <div><label>显示取整规则</label><select id="round-mode"><option value="floor">向下取整（NGA）</option><option value="round">四舍五入（DBF）</option></select></div>
         </div>
         <div class="note" id="segment-note"></div>
+        <div class="note" id="trigger-note"></div>
       </div>
       <div>
         <div class="section-sub">单角色伤害状态（逐段非暴击 / 暴击）</div>
         <div id="hit-results"></div>
+        <div class="note" id="calibrate-feedback" style="margin-top:6px"></div>
         <div class="zones" id="zones" style="margin-top:10px"></div>
         <details style="margin-top:10px"><summary>公式与数据来源说明</summary>
           <div class="note" style="margin-top:6px">
@@ -287,6 +345,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   </section>
 </main>
 
+<button id="back-to-top" type="button" title="返回顶部">↑</button>
 <dialog id="custom-dialog">
   <form method="dialog" id="custom-form">
     <h3 style="margin-top:0">新增自定义增益</h3>

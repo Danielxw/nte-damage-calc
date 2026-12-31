@@ -4,6 +4,7 @@ import {
   DRIVE_SHAPES, DRIVE_MAIN_STATS_BY_TYPE, AWAKENINGS, RESONANCES, arcStatsAtLevel,
   pukaBonusAtLevel, PUKA_STAT_LABELS, ANOMALY_FURNITURE,
   EXTINGUISH_MAX_DOT_STACKS, characterStatsAtLevel,
+  MULTIPLIER_MODIFIERS,
 } from './data.js';
 import { solveDriveLayout, ZANKOU_GRID } from './solver.js';
 
@@ -40,6 +41,7 @@ export function resolveDriveLayout(state) {
 
 /** 按公式组把 {0}%+{1}% 占位符解析为当前技能等级的真实倍率，并去掉 GE 名 */
 export function resolveSkillOptions(segments, level) {
+  const levelOf = (category) => (typeof level === 'function' ? level(category) : level);
   const groups = new Map();
   for (const s of segments) {
     if (!groups.has(s.formulaGroup)) groups.set(s.formulaGroup, []);
@@ -52,16 +54,18 @@ export function resolveSkillOptions(segments, level) {
     const components = [];
     const formulaText = (rep.displayFormula || '').replace(/\{(\d+)\}%(?:\*(\d+))?/g, (_, idx, repeat) => {
       const part = list.find((s) => s.index === Number(idx)) || rep;
-      const val = (part.levelMultipliers[Math.min(12, level - 1)] || 0) * (Number(repeat) || 1) * 100;
-      multiplier += val;
-      components.push({ label: `${Number(val.toFixed(2))}%${repeat && Number(repeat) > 1 ? `×${repeat}` : ''}`, multiplier: val / 100 });
-      return Number(val.toFixed(2)).toString() + '%';
+      const catLevel = levelOf(rep.category);
+      const hits = Number(repeat) || 1;
+      const val = (part.levelMultipliers[Math.min(12, catLevel - 1)] || 0) * 100;
+      multiplier += val * hits;
+      for (let i = 0; i < hits; i += 1) components.push({ label: `${Number(val.toFixed(2))}%`, multiplier: val / 100 });
+      return `${Number(val.toFixed(2))}%${hits > 1 ? `×${hits}` : ''}`;
     });
     multiplier /= 100; // 转为小数倍率供引擎使用
     out.push({
       key, category: rep.category, skillName: rep.skillName,
       description: rep.description, formulaText,
-      multiplier, components, level, attribute: rep.attribute,
+      multiplier, components, level: levelOf(rep.category), attribute: rep.attribute,
     });
   }
   return out;
@@ -113,10 +117,10 @@ export function buildConfig(state) {
   const extraStats = [];
   const main = CASSETTE_MAIN_STATS.find((m) => m.id === state.cassetteMainId);
   const mainValue = main?.percent ? Number(state.cassetteMainValue) / 100 : Number(state.cassetteMainValue);
-  if (main && mainValue) extraStats.push({ stat: main.id, value: mainValue, source: `卡带主词条·${main.label}` });
+  if (main && mainValue) extraStats.push({ stat: main.id, value: mainValue, source: `卡带主词条·${main.label}`, group: 'cassette' });
   for (const a of state.affixTotals || []) {
     const value = a.percent ? Number(a.value) / 100 : Number(a.value);
-    if (a.enabled && value) extraStats.push({ stat: a.stat, value, source: `空幕属性汇总·${a.label}` });
+    if (a.enabled && value) extraStats.push({ stat: a.stat, value, source: `空幕属性汇总·${a.label}`, group: 'cassette' });
   }
   for (const b of state.otherBuffs || []) {
     if (!b.enabled || !Number(b.value)) continue;
@@ -145,11 +149,15 @@ export function buildConfig(state) {
     const m = DRIVE_MAIN_STATS_BY_TYPE[b.type];
     if (m) { driveMain.attackFlat += m.attackFlat; driveMain.hpFlat += m.hpFlat; }
   }
-  if (driveMain.attackFlat) extraStats.push({ stat: 'attackFlat', value: driveMain.attackFlat, source: `驱动块主词条·攻击力×${driveMain.blocks}块` });
-  if (driveMain.hpFlat) extraStats.push({ stat: 'hpFlat', value: driveMain.hpFlat, source: `驱动块主词条·生命值×${driveMain.blocks}块` });
+  // 驱动块主词条（攻击力/生命值）已包含在游戏「属性详情」总值中，不重复计入
 
   return {
     character,
+    panelTotalsMode: Boolean(state.panelTotalsMode),
+    cassetteAttackMode: true,
+    cassetteAttackBonus: Number((state.affixTotals || []).find((a) => a.stat === 'attackFlat' && a.enabled)?.value) || 0,
+    attackCalibration: Number(state.attackCalibration) || 0,
+    driveSpecialInPanel: true,
     target: state.target,
     arc: {
       ...arc,
@@ -179,7 +187,9 @@ export function buildConfig(state) {
       hunt: state.hunt,
       delusion: state.delusion,
       storedFlame: state.storedFlame,
+      ringTriggered: Boolean(state.ringTriggered),
       flameApplies,
+      flameIsBloodfeast: isBloodfeast,
       turbidTriggered: state.turbidTriggered,
       extinguishApplies: awakening.selected.includes(6) && /强化「离魂错」/.test(selected?.description || ''),
       extinguishDotStacks: awakening.selected.includes(6) ? EXTINGUISH_MAX_DOT_STACKS : 0,
@@ -193,7 +203,7 @@ export function buildConfig(state) {
       formulaText: selected?.formulaText || '',
       multiplier: selected?.multiplier || 0,
       components: selected?.components || [],
-      resonance3Bonus: isUltimateSkill,
+      resonance3Bonus: isUltimateSkill && MULTIPLIER_MODIFIERS.some((m) => m.id === 'resonance3' && m.skills.some((s) => selected?.description?.includes(s))),
       critical: state.critical,
       observed: state.observed,
       isDot: /蚀心|鸩火|浊燃|持续伤害/.test(selected?.description || ''),

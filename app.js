@@ -1,10 +1,10 @@
 import { evaluate } from './engine.js';
-import { buildConfig, awakeningLevel, resonanceLevel, resolveDriveLayout, resolveSkillOptions, effectiveSkillLevel } from './config.js';
+import { buildConfig, awakeningLevel, resonanceLevel, resolveDriveLayout, resolveSkillOptions, effectiveSkillLevel, segmentCategory } from './config.js';
 import { solveDriveLayout, ZANKOU_GRID } from './solver.js';
 import {
   CHARACTER, ARCS, MODULE_SETS, CASSETTE_MAIN_STATS, ALL_AFFIX_STATS,
   DRIVE_TYPES, DRIVE_SHAPES, DRIVE_GRID_CELLS, DRIVE_TOTAL_STATS, DRIVE_SUB_MAX_GOLD_3,
-  arcStatsAtLevel, AWAKENINGS, RESONANCES, TARGET_PRESETS, CUSTOM_STAT_OPTIONS,
+  DRIVE_MAIN_STATS_BY_TYPE, arcStatsAtLevel, characterStatsAtLevel, AWAKENINGS, RESONANCES, TARGET_PRESETS, CUSTOM_STAT_OPTIONS,
   STAT_LABELS, SKILL_CATEGORIES, OTHER_BUFF_PRESETS,
   PUKA_TRAINING_LEVELS, PUKA_STAT_LABELS, pukaBonusAtLevel,
   ANOMALY_FURNITURE,
@@ -33,6 +33,9 @@ return {
   cassetteMainValue: CASSETTE_MAIN_STATS.find((m) => m.id === d.cassetteMainId)?.default ?? 0, // 百分比显示值：37.5 = 37.5%
   affixTotals: ALL_AFFIX_STATS.map((a) => ({ ...a, enabled: false, value: a.default })),
   manualDriveShapes: false,
+  panelTotalsMode: false,
+  greenAttackMode: false,
+  greenAttackBonus: 0,
   driveShapes: {},
   targetSet: null,
   gridMask: ZANKOU_GRID,
@@ -43,6 +46,7 @@ return {
   hunt: false,
   delusion: false,
   storedFlame: false,
+  ringTriggered: false,
   turbidTriggered: false,
   customBuffs: [],
   otherBuffs: OTHER_BUFF_PRESETS.map((b) => ({ ...b, enabled: false })),
@@ -52,6 +56,8 @@ return {
   selectedSegmentId: null,
   critical: true,
   observed: null,
+  hitObserved: [],
+  attackCalibration: 0,
   roundMode: 'floor',
   segments: [],
 };
@@ -72,15 +78,16 @@ function resetAutoLayout() {
 }
 
 function renderCharacter() {
-  $('char-id').textContent = `${CHARACTER.id} · ${CHARACTER.codename}`;
+  $('overview-char').textContent = CHARACTER.name;
   $('char-level').value = String(state.characterLevel);
   $('awakening-count').textContent = `${awakeningLevel(state)} 觉`;
   $('resonance-level').value = String(resonanceLevel(state));
   $('passive-desc').innerHTML = CHARACTER.passives
     .map((p) => `<div><b>${p.name}</b>：${p.desc}</div>`).join('');
-  const bonus = resonanceLevel(state) >= 3 ? '(11)' : '';
+  const hasRe3 = resonanceLevel(state) >= 3;
   for (const c of SKILL_CATEGORIES) {
-    $(`bonus-${c.id}`).textContent = bonus;
+    const base = state.skillLevels[c.id];
+    $(`bonus-${c.id}`).textContent = hasRe3 ? `基础 ${base} 级 + 共鸣3 +1 → 实际 ${base + 1} 级` : '';
     $(`level-${c.id}`).value = String(state.skillLevels[c.id]);
   }
 }
@@ -122,8 +129,9 @@ function renderAffixTotals() {
     <label class="check-item">
       <input type="checkbox" data-affix-total="${i}" ${a.enabled ? 'checked' : ''}>
       <span>${a.label}</span>
-      <input type="number" data-affix-value="${i}" value="${a.value}" step="${a.percent ? 0.1 : 10}" ${a.enabled ? '' : 'disabled'}>
+      <input type="number" data-affix-value="${i}" value="${a.value}" step="0.01" ${a.enabled ? '' : 'disabled'}>
       <span class="sub">${a.percent ? '%' : ''}</span>
+      ${a.stat === 'attackFlat' && state.attackCalibration ? `<span class="bonus-tag">反推 ${(Number(a.value) + state.attackCalibration).toFixed(2)}</span>` : ''}
     </label>`).join('');
 }
 
@@ -153,11 +161,12 @@ function renderDriveGrid() {
 
   const special = CHARACTER.driveSpecial;
   const setPieces = layout.setPieces;
-  $('drive-grid-note').innerHTML = `已填 <b>${layout.cellsFilled} / ${DRIVE_GRID_CELLS}</b> 格`
+  const summaryHtml = `已填 <b>${layout.cellsFilled}/${DRIVE_GRID_CELLS}</b> 格`
     + (layout.cellsFilled > DRIVE_GRID_CELLS ? ' <b style="color:var(--warn)">（超出 20 格）</b>' : '')
     + ` · ${getSet().name} 必需样式 <b>${setPieces}/4</b> 件`
-    + ` · Ⅲ型驱动 <b>${layout.type3Count}</b> 个 → 残虹特化 <b style="color:var(--ok)">${pct(special.value * layout.type3Count)}</b> 暴击伤害`
-    + (state.manualDriveShapes ? '（手动模式）' : '（自动填充）');
+    + ` · Ⅲ型驱动 <b>${layout.type3Count}</b> 个 → 残虹特化 <b style="color:var(--ok)">${pct(special.value * layout.type3Count)}</b> 暴击伤害`;
+  $('drive-summary').innerHTML = summaryHtml;
+  $('drive-grid-note').innerHTML = summaryHtml;
 
   const currentRequired = new Set(getSet().requiredShapes || []);
   $('drive-type-counts').innerHTML = DRIVE_TYPES.map((t) => `
@@ -177,18 +186,17 @@ function renderAwakening() {
   $('mech-hunt').checked = state.hunt;
   $('mech-delusion').checked = state.delusion;
   $('mech-fusion').checked = state.fusionEnabled;
-  $('mech-flame').checked = state.storedFlame;
   $('mech-turbid').checked = state.turbidTriggered;
   $('awakening-toggles').innerHTML = AWAKENINGS.map((a) => `
-    <label class="check-item" style="align-items:flex-start">
-      <input type="checkbox" data-awaken="${a.level}" ${state.awakeningSelected.includes(a.level) ? 'checked' : ''}>
-      <span><b>${a.level}觉 · ${a.name}</b><br><small class="sub">${a.extra}</small></span>
-    </label>`).join('');
+    <div class="check-item" style="align-items:flex-start;flex-wrap:wrap">
+      <label class="check-item" style="border:0;padding:0;margin:0"><input type="checkbox" data-awaken="${a.level}" ${state.awakeningSelected.includes(a.level) ? 'checked' : ''}><span><b>${a.level}觉 · ${a.name}</b></span></label>
+      <details style="flex-basis:100%"><summary>效果说明</summary><small class="sub">${a.extra}</small></details>
+    </div>`).join('');
   $('resonance-toggles').innerHTML = RESONANCES.map((r) => `
-    <label class="check-item" style="align-items:flex-start">
-      <input type="checkbox" data-resonance="${r.level}" ${state.resonanceSelected.includes(r.level) ? 'checked' : ''}>
-      <span><b>${r.name}</b><br><small class="sub">${r.extra}</small></span>
-    </label>`).join('');
+    <div class="check-item" style="align-items:flex-start;flex-wrap:wrap">
+      <label class="check-item" style="border:0;padding:0;margin:0"><input type="checkbox" data-resonance="${r.level}" ${state.resonanceSelected.includes(r.level) ? 'checked' : ''}><span><b>${r.name}</b></span></label>
+      <details style="flex-basis:100%"><summary>效果说明</summary><small class="sub">${r.extra}</small></details>
+    </div>`).join('');
   $('awakening-list').innerHTML = '<span class="chip on">被动 · 暮落残阳</span><span class="chip on">被动 · 殷红幻景（环合强度 +100）</span>';
   $('awakening-count').textContent = `${awakeningLevel(state)} 觉`;
 }
@@ -260,49 +268,53 @@ function renderFurniture() {
 }
 
 function renderSegments() {
-  const level = effectiveSkillLevel(state, 'normal');
-  const opts = resolveSkillOptions(state.segments, level);
+  const opts = resolveSkillOptions(state.segments, (rawCat) => effectiveSkillLevel(state, segmentCategory({ category: rawCat })));
   const groups = new Map();
   opts.forEach((o) => {
     const key = `${o.category} / ${o.skillName}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(o);
   });
-  $('segment-count').textContent = `共 ${opts.length} 条官方倍率（等级 ${level}）`;
+  $('segment-count').textContent = `共 ${opts.length} 条官方倍率（随技能等级与共鸣等级变化）`;
   $('segment-select').innerHTML = Array.from(groups.entries()).map(([group, list]) => `
     <optgroup label="${group}">
-      ${list.map((o) => `<option value="${o.key}">${o.description} · ${o.formulaText}</option>`).join('')}
+      ${list.map((o) => `<option value="${o.key}">${o.description.replace(/伤害倍率$/, '')}</option>`).join('')}
     </optgroup>`).join('');
   if (state.selectedSegmentId) $('segment-select').value = state.selectedSegmentId;
 }
 
-function statCard(name, valueText, contributions = [], note = '') {
+function statCard(name, valueText, contributions = [], note = '', collapsible = true) {
   return `<div class="zone"><div class="zname">${name}</div><div class="zval">${valueText}</div>`
     + (note ? `<div class="sub" style="font-size:11px">${note}</div>` : '')
-    + `<div class="zsrc">${chips(contributions)}</div></div>`;
+    + (contributions.length
+      ? (collapsible
+        ? `<details class="src-details"><summary>来源（${contributions.length}）</summary><div class="zsrc">${chips(contributions)}</div></details>`
+        : `<div class="zsrc">${chips(contributions)}</div>`)
+      : '')
+    + `</div>`;
 }
 
 function renderBaseStats(cfg, r) {
   const ch = cfg.character;
   const s = r.stats;
-  const driveHp = cfg.modules.driveMain?.hpFlat || 0;
   const c = r.contributions;
   const attr = cfg.character.attributes?.[0] || cfg.character.element;
   const baseCard = `<div class="zone">
     <div class="zname">基础值 · 角色等级 Lv.${ch.level}</div>
     <div class="base-lines">
       <div><span>生命值</span><b>${num(s.finalHp)}</b></div>
-      <div style="font-size:11px;color:var(--muted)">角色 ${num(ch.baseStats.hp)} + 驱动块 ${num(driveHp)}${r.contributions.hpFlat.length > 0 ? ` + 空幕 ${num(r.contributions.hpFlat.reduce((a, x) => a + x.value, 0))}` : ''}</div>
-      <div><span>攻击力</span><b>${num(s.baseAttackTotal)}</b></div>
-      <div style="font-size:11px;color:var(--muted)">角色 ${num(s.characterBaseAttack)} + 弧盘 ${num(s.arcBaseAttack)}</div>
+      <div class="zsrc">${chips([...c.hpPercent, ...c.hpFlat])}</div>
       <div><span>防御力</span><b>${num(s.finalDef)}</b></div>
-      <div style="font-size:11px;color:var(--muted)">角色 ${num(ch.baseStats.def)}${r.contributions.defFlat.length ? ` + ${num(r.contributions.defFlat.reduce((a, x) => a + x.value, 0))}` : ''}</div>
+      <div class="zsrc">${chips([...c.defPercent, ...c.defFlat])}</div>
     </div>
   </div>`;
   $('overview-cards').innerHTML = [
     baseCard,
-    statCard('战斗攻击力', num(s.combatAttack), [...c.attackPercent, ...c.attackFlat],
-      `${num(s.baseAttackTotal)} × (1 + ${pct(s.attackPercent)}) + ${num(s.attackFlat)}`),
+    statCard('战斗攻击力', num(s.combatAttack), [
+      { source: `角色 ${num(s.characterBaseAttack)} + 弧盘 ${num(s.arcBaseAttack)}`, value: s.baseAttackTotal, percent: false },
+      ...c.attackPercent, ...c.attackFlat,
+    ],
+      `${num(s.baseAttackTotal)} × (1 + ${pct(s.attackPercent)}) + ${num(s.attackFlat - (state.attackCalibration || 0))}${state.attackCalibration ? ` + 反推 ${state.attackCalibration > 0 ? '+' : ''}${state.attackCalibration}` : ''}`),
     statCard('暴击率', pct(s.critRate), c.critRate),
     statCard('暴击伤害', pct(s.critDamage), c.critDamage),
     statCard('通用伤害', pct(s.generalBonus), c.generalBonus),
@@ -313,10 +325,15 @@ function renderBaseStats(cfg, r) {
   $('level-template-note').textContent = cfg.charTemplateNote;
 }
 
-const zoneCard = statCard;
+const zoneCard = (name, valueText, contributions = [], note = '') => statCard(name, valueText, contributions, note, false);
 
 function renderResult() {
   const cfg = buildConfig(state);
+  const setEffects = getSet().effects || [];
+  const show = (id, visible) => { const el = $(id); if (el?.style) el.style.display = visible ? '' : 'none'; };
+  $('ring-triggered').checked = Boolean(state.ringTriggered);
+  show('mech-fusion-wrap', state.fusionEnabled || setEffects.some((e) => e.condition === 'infusionOrDarkstar' || e.condition === 'delayOrInfusion'));
+  show('mech-turbid-wrap', state.turbidTriggered || setEffects.some((e) => e.condition === 'darkstarOrTurbid'));
   const components = cfg.skill.components.length ? cfg.skill.components : [{ label: pct(cfg.skill.multiplier), multiplier: cfg.skill.multiplier }];
   const results = components.map((comp) => ({
     label: comp.label,
@@ -326,21 +343,56 @@ function renderResult() {
   const r = evaluate(cfg);
   const c = r.contributions;
   renderBaseStats(cfg, r);
-  $('segment-note').textContent = `${cfg.skill.name} · ${cfg.skill.formulaText} · 有效等级 ${cfg.skill.level} · 共 ${results.length} 段伤害`;
+  const modNote = cfg.skill.resonance3Bonus && cfg.resonance.level >= 3
+    ? ' · 共鸣 3「猩红盛宴」倍率 ×1.20' : '';
+  $('segment-note').textContent = `${cfg.skill.name} · ${cfg.skill.formulaText} · Lv.${cfg.skill.level} 原始倍率 · 共 ${results.length} 段伤害${modNote}`;
+  const m = cfg.mechanics;
+  const has2 = cfg.awakening.selected.includes(2);
+  const has4 = cfg.awakening.selected.includes(4);
+  $('trigger-note').textContent = m.ringTriggered
+    ? (m.flameApplies && has2 && m.flameIsBloodfeast && has4
+      ? '「血宴入梦时」触发了 2 觉与 4 觉效果（蓄焰 +150% 最终伤害）'
+      : m.flameApplies && has2
+        ? '触发了 2 觉「渊底之吻」效果（蓄焰 +150% 最终伤害）'
+        : '已勾选触发环合；当前技能或命座下不产生蓄焰加成')
+    : '';
 
-  $('hit-results').innerHTML = results.map((item, i) => {
-    const obs = state.observed;
-    const match = (v) => obs !== null && Math.abs(v.displayed - obs) <= 20;
+  // 相同倍率连续段合并为一张卡，标题只写一次，但每段仍保留独立实测跳字输入
+  const groups = [];
+  results.forEach((item, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.label === item.label) last.items.push({ ...item, index: i });
+    else groups.push({ label: item.label, items: [{ ...item, index: i }] });
+  });
+  $('hit-results').innerHTML = groups.map((g) => {
+    const first = g.items[0];
+    const title = g.items.length > 1
+      ? `第 ${g.items[0].index + 1}~${g.items[g.items.length - 1].index + 1} 段 · 倍率 ${g.label} ×${g.items.length}`
+      : `第 ${first.index + 1} 段 · 倍率 ${g.label}`;
+    const matchAny = (v) => g.items.some((it) => {
+      const obs = Number(state.hitObserved[it.index]);
+      return Number.isFinite(obs) && obs > 0 && Math.abs(v.displayed - obs) <= 20;
+    });
     return `<div class="hit-card">
-      <div class="hit-title">第 ${i + 1} 段 · 倍率 ${item.label}</div>
-      <div class="hit-row"><span>非暴击</span><b>${num(item.normal.displayed)}${match(item.normal) ? ' ✓' : ''}</b><small>${num(item.normal.exact)}</small></div>
-      <div class="hit-row"><span>暴击</span><b>${num(item.crit.displayed)}${match(item.crit) ? ' ✓' : ''}</b><small>${num(item.crit.exact)}</small></div>
+      <div class="hit-title">${title}</div>
+      <div class="hit-row"><span>非暴击</span><b>${num(first.normal.displayed)}${matchAny(first.normal) ? ' ✓' : ''}</b><small>${num(first.normal.exact)}</small></div>
+      <div class="hit-row"><span>暴击</span><b>${num(first.crit.displayed)}${matchAny(first.crit) ? ' ✓' : ''}</b><small>${num(first.crit.exact)}</small></div>
+      ${g.items.map((it) => {
+        const obs = Number(state.hitObserved[it.index]);
+        const hit = Number.isFinite(obs) && obs > 0 && (Math.abs(it.normal.displayed - obs) <= 20 || Math.abs(it.crit.displayed - obs) <= 20);
+        return `<div class="hit-row"><span>实测跳字${g.items.length > 1 ? ` ${it.index + 1}` : ''}</span><input type="number" data-hit-obs="${it.index}" min="0" step="1" placeholder="游戏内实际伤害" value="${state.hitObserved[it.index] ?? ''}" style="max-width:170px;margin-left:0"><small>${hit ? '✓ 命中' : ''}</small></div>`;
+      }).join('')}
     </div>`;
-  }).join('') + (results.length > 1
-    ? `<div class="note" style="margin-top:6px">合计：非暴击 ${num(results.reduce((s, x) => s + x.normal.displayed, 0))} ／ 暴击 ${num(results.reduce((s, x) => s + x.crit.displayed, 0))}</div>`
-    : '');
+  }).join('')
+    + (results.length > 1
+      ? `<div class="note" style="margin-top:6px">合计：非暴击 ${num(results.reduce((s, x) => s + x.normal.displayed, 0))} ／ 暴击 ${num(results.reduce((s, x) => s + x.crit.displayed, 0))}</div>`
+      : '')
+    + `<div style="margin:8px 0"><button id="calibrate-btn" class="ghost" type="button">反推真实角色攻击力</button></div>`;
 
   const z = r.zones;
+  $('calibrate-feedback').textContent = state.attackCalibration
+    ? `已含实测反推补正 ${state.attackCalibration > 0 ? '+' : ''}${state.attackCalibration}（真实战斗攻击力 ${num(r.stats.combatAttack)}），请导出保存`
+    : '';
   $('zones').innerHTML = [
     zoneCard('基础伤害区', num(z.baseDamage.value), [], `战斗攻击 ${num(z.combatAttack.value)} × 倍率 ${pct(z.baseDamage.multiplier)}`),
     zoneCard('增伤区', num(z.damageBonus.value), [...c.generalBonus, ...c.elementalBonus, ...c.sourceBonus]),
@@ -374,6 +426,40 @@ function renderAll() {
   renderResult();
 }
 
+function calibrateAttack() {
+  const obs = (state.hitObserved || []).map((v) => Number(v)).filter((n) => Number.isFinite(n) && n > 0);
+  if (!obs.length) { $('calibrate-feedback').textContent = '请先在上方各段填入游戏内实际伤害'; return; }
+  const cfg = buildConfig(state);
+  const r0 = evaluate(cfg);
+  const comps = cfg.skill.components.length ? cfg.skill.components : [{ multiplier: cfg.skill.multiplier }];
+  // 每段实测跳字只匹配对应段的 K（暴击/非暴击均可）
+  const ksByIndex = comps.map((comp) => [false, true].map((critical) => {
+    const r = evaluate({ ...cfg, attackCalibration: 0, skill: { ...cfg.skill, multiplier: comp.multiplier, critical } });
+    return r.exact / r.stats.combatAttack;
+  }));
+  const baseCur = r0.stats.combatAttack - (Number(state.attackCalibration) || 0);
+  let best = null;
+  for (let a = Math.max(1, baseCur - 4); a <= baseCur + 4; a += 0.005) {
+    const hits = (state.hitObserved || []).reduce((s, v, i) => {
+      const d = Number(v);
+      if (!Number.isFinite(d) || d <= 0 || !ksByIndex[i]) return s;
+      return s + (ksByIndex[i].some((k) => Math.floor(a * k + 1e-9) === d) ? 1 : 0);
+    }, 0);
+    const dist = Math.abs(a - baseCur);
+    if (!best || hits > best.hits || (hits === best.hits && dist < best.dist)) best = { a, hits, dist };
+  }
+  const filled = (state.hitObserved || []).filter((v) => Number(v) > 0).length;
+  if (!best || best.hits === 0) {
+    $('calibrate-feedback').textContent = `未匹配到跳字（0/${filled}），请核对暴击与技能段是否对应`;
+    return;
+  }
+  const delta = Number((best.a - baseCur).toFixed(2));
+  state.attackCalibration = delta;
+  renderAffixTotals();
+  renderResult();
+  $('calibrate-feedback').textContent = `已更新角色真实攻击力：战斗攻击力 ${num(best.a)}，反推补正 ${delta > 0 ? '+' : ''}${delta} 已加入「战斗攻击力」来源，请导出保存（命中 ${best.hits}/${filled} 段）`;
+}
+
 function bindEvents() {
   const levelOptions = Array.from({ length: 9 }, (_, i) => ({ id: i * 10, name: i === 0 ? '0（未养成）' : `Lv. ${i * 10}` }));
   fillSelect($('char-level'), levelOptions, 'id', 'name', state.characterLevel);
@@ -402,12 +488,12 @@ function bindEvents() {
     if (!lv) return;
     if (e.target.checked) state.resonanceSelected = lv === 6 ? [3, 6] : [3];
     else state.resonanceSelected = state.resonanceSelected.filter((x) => (lv === 6 ? x < 6 : false));
-    renderCharacter(); renderAwakening(); renderResult();
+    renderCharacter(); renderAwakening(); renderSegments(); renderResult();
   });
   $('resonance-level').onchange = (e) => {
     const lv = Number(e.target.value);
     state.resonanceSelected = lv === 6 ? [3, 6] : (lv === 3 ? [3] : []);
-    renderCharacter(); renderAwakening(); renderResult();
+    renderCharacter(); renderAwakening(); renderSegments(); renderResult();
   };
   for (const c of SKILL_CATEGORIES) {
     $(`level-${c.id}`).onchange = (e) => { state.skillLevels[c.id] = Number(e.target.value); renderSegments(); renderResult(); };
@@ -417,6 +503,10 @@ function bindEvents() {
     state.target = { ...preset };
     renderTargets(); renderResult();
   };
+  window.addEventListener?.('scroll', () => {
+    $('back-to-top').classList.toggle('show', window.scrollY > 400);
+  });
+  $('back-to-top').onclick = () => window.scrollTo?.({ top: 0, behavior: 'smooth' });
 
   $('arc-select').onchange = (e) => { state.arcId = e.target.value; renderArc(); renderResult(); };
   $('arc-level').onchange = (e) => { state.arcLevel = Number(e.target.value); renderArc(); renderResult(); };
@@ -461,10 +551,19 @@ function bindEvents() {
   $('mech-hunt').onchange = (e) => { state.hunt = e.target.checked; renderResult(); };
   $('mech-delusion').onchange = (e) => { state.delusion = e.target.checked; renderResult(); };
   $('mech-fusion').onchange = (e) => { state.fusionEnabled = e.target.checked; renderResult(); };
-  $('mech-flame').onchange = (e) => { state.storedFlame = e.target.checked; renderResult(); };
+  $('ring-triggered').onchange = (e) => { state.ringTriggered = e.target.checked; renderResult(); };
+  $('hit-results').addEventListener('change', (e) => {
+    const i = e.target.dataset.hitObs;
+    if (i === undefined) return;
+    state.hitObserved[Number(i)] = e.target.value === '' ? '' : Number(e.target.value);
+    renderResult();
+  });
+  $('hit-results').addEventListener('click', (e) => {
+    if (e.target.id === 'calibrate-btn') calibrateAttack();
+  });
   $('mech-turbid').onchange = (e) => { state.turbidTriggered = e.target.checked; renderResult(); };
 
-  $('segment-select').onchange = (e) => { state.selectedSegmentId = e.target.value; renderResult(); };
+  $('segment-select').onchange = (e) => { state.selectedSegmentId = e.target.value; state.hitObserved = []; renderResult(); };
   $('skill-critical').onchange = (e) => { state.critical = e.target.checked; renderResult(); };
   $('skill-observed').oninput = (e) => { state.observed = e.target.value === '' ? null : Number(e.target.value); renderResult(); };
   $('round-mode').onchange = (e) => { state.roundMode = e.target.value; renderResult(); };
@@ -556,7 +655,35 @@ function bindEvents() {
         const lv = Number(data.resonance.level);
         state.resonanceSelected = lv === 6 ? [3, 6] : (lv === 3 ? [3] : []);
       }
-      state.affixTotals = Array.isArray(state.affixTotals) ? state.affixTotals : ALL_AFFIX_STATS.map((a) => ({ ...a, enabled: false, value: a.default }));
+      // 兼容旧存档：把旧的「攻击力% + 固定攻击 + 驱动块主词条」换算为属性详情总值，并把 Ⅲ型特化暴伤并入暴击伤害
+      if (Array.isArray(state.affixTotals) && state.affixTotals.some((a) => a.stat === 'attackPercent')) {
+        const old = state.affixTotals;
+        const atkP = old.find((a) => a.stat === 'attackPercent' && a.enabled)?.value || 0;
+        const atkF = old.find((a) => a.stat === 'attackFlat' && a.enabled)?.value || 0;
+        const drives = state.driveShapes ? resolveDriveLayout(state) : null;
+        const driveAtk = drives ? (DRIVE_MAIN_STATS_BY_TYPE[3]?.attackFlat || 0) * (drives.layout?.blocks?.length || 0) : 0;
+        const cdOld = old.find((a) => a.stat === 'critDamage' && a.enabled)?.value || 0;
+        const type3 = drives?.layout?.type3Count || 0;
+        const byStat = Object.fromEntries(old.map((a) => [a.stat, a]));
+        state.affixTotals = ALL_AFFIX_STATS.map((a) => {
+          const o = byStat[a.stat];
+          if (o) return { ...a, enabled: o.enabled, value: o.value };
+          return { ...a, enabled: false, value: a.default };
+        });
+        const atk = state.affixTotals.find((a) => a.stat === 'attackFlat');
+        atk.enabled = atkP > 0 || atkF > 0 || driveAtk > 0;
+        const baseAtk = characterStatsAtLevel(state.characterLevel).atk + (ARCS.find((a) => a.id === state.arcId)?.baseAttack || 0);
+        atk.value = Math.round(baseAtk * atkP / 100 + atkF + driveAtk);
+        const cd = state.affixTotals.find((a) => a.stat === 'critDamage');
+        cd.value = cdOld + type3 * 16;
+      } else {
+        state.affixTotals = Array.isArray(state.affixTotals)
+          ? ALL_AFFIX_STATS.map((a) => {
+            const o = state.affixTotals.find((x) => x.stat === a.stat);
+            return o ? { ...a, enabled: Boolean(o.enabled), value: Number(o.value) || 0 } : { ...a, enabled: false, value: a.default };
+          })
+          : ALL_AFFIX_STATS.map((a) => ({ ...a, enabled: false, value: a.default }));
+      }
       state.furniture = Array.isArray(state.furniture) ? state.furniture : ANOMALY_FURNITURE.map((f) => ({ ...f, enabled: false, level: f.defaultLevel, value: f.perLevel * f.defaultLevel }));
       state.otherBuffs = Array.isArray(state.otherBuffs) ? state.otherBuffs : OTHER_BUFF_PRESETS.map((b) => ({ ...b, enabled: false }));
       state.puka = state.puka || { enabled: false, level: 0 };

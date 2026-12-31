@@ -76,12 +76,13 @@ export function evaluate(config) {
     'defenseShred', 'defenseIgnore', 'resistanceShred', 'resistanceIgnore',
     'hpPercent', 'defPercent', 'chargeEfficiency', 'healBonus', 'mentalBonus',
   ]);
-  const add = (key, value, source) => {
+  const add = (key, value, source, group = 'other') => {
     if (!value) return;
     if (!Object.hasOwn(contributions, key)) throw new Error(`未知属性键: ${key} (${source})`);
-    contributions[key].push({ source, value, percent: PERCENT_KEYS.has(key) });
+    contributions[key].push({ source, value, percent: PERCENT_KEYS.has(key), group });
   };
   const sum = (key) => (contributions[key] || []).reduce((s, x) => s + x.value, 0);
+  const sumGroup = (key, group) => (contributions[key] || []).filter((x) => x.group === group).reduce((s, x) => s + x.value, 0);
 
   // 角色基础双爆（NGA 1.3）
   add('critRate', char.defaultPanel?.critRate ?? 0.05, '角色基础');
@@ -93,11 +94,11 @@ export function evaluate(config) {
 
   // 空幕（随机词条）
   for (const a of modules.affixes || []) {
-    if (a.enabled) add(a.stat, a.value, `空幕词条·${a.name}`);
+    if (a.enabled) add(a.stat, a.value, `空幕词条·${a.name}`, 'cassette');
   }
   // 卡带主词条 / 副词条 / 驱动块总值与特殊效果（由界面扁平化后传入）
   for (const s of modules.extraStats || []) {
-    add(s.stat, s.value, s.source);
+    add(s.stat, s.value, s.source, s.group || 'other');
   }
   // 空幕套装（2 件 + 4 件按层数 / 条件）
   if (modules.set?.effects) {
@@ -109,11 +110,11 @@ export function evaluate(config) {
       if (!eff.stat) continue; // 护盾/治疗/全队增益等不进入单人伤害乘区
       const stacks = eff.perStack ? (modules.setStacks ?? eff.maxStackValue ?? 1) : 1;
       if (!stacks) continue;
-      add(eff.stat, eff.value * stacks, `空幕套装·${modules.set.name}${eff.perStack ? `×${stacks}层` : ''}`);
+      add(eff.stat, eff.value * stacks, `空幕套装·${modules.set.name}${eff.perStack ? `×${stacks}层` : ''}`, 'combat');
     }
   }
-  // 角色驱动块特化：按对应型号驱动块数量直接计入（残虹：每个Ⅲ型 +16% 暴击伤害）
-  if (modules.driveSpecial && modules.driveSpecialCount > 0) {
+  // 角色驱动块特化：已包含在游戏「属性详情」的暴击伤害中，不重复计入
+  if (!config.driveSpecialInPanel && modules.driveSpecial && modules.driveSpecialCount > 0) {
     add(modules.driveSpecial.stat, modules.driveSpecial.value * modules.driveSpecialCount,
       `${modules.driveSpecial.label} ×${modules.driveSpecialCount}`);
   }
@@ -135,8 +136,11 @@ export function evaluate(config) {
     const value = hasAwaken(1) ? char.delusion.awakenedDotCritDamage : char.delusion.dotCritDamage;
     add('dotCritDamage', value, `「惑」${hasAwaken(1) ? '（1觉常驻）' : ''}`);
   }
-  if (mechanics.storedFlame && hasAwaken(2) && mechanics.flameApplies) {
-    add('finalBonus', 1.5, '2 觉·蓄焰（+150% 最终伤害）');
+  if (mechanics.ringTriggered && hasAwaken(2) && mechanics.flameApplies) {
+    const label = mechanics.flameIsBloodfeast
+      ? '2 觉 + 4 觉·蓄焰（+150% 最终伤害）'
+      : '2 觉·蓄焰（+150% 最终伤害）';
+    add('finalBonus', 1.5, label);
   }
   // 觉醒 6「血染双瞳」：默认按满 DOT 20 层计（每层 +12%，上限 +240%）
   if (hasAwaken(6) && mechanics.extinguishApplies) {
@@ -155,8 +159,21 @@ export function evaluate(config) {
 
   // 战斗攻击（NGA 1.1.1）
   const baseAttack = char.baseAttack + (arc?.baseAttack || 0);
-  const attackPercent = sum('attackPercent');
-  const attackFlat = sum('attackFlat');
+  const cassetteAttackMode = Boolean(config.cassetteAttackMode);
+  const cassetteAttackBonus = Number(config.cassetteAttackBonus) || 0;
+  const sumNonCassette = (key) => (contributions[key] || []).filter((x) => x.group !== 'cassette').reduce((s, x) => s + x.value, 0);
+  const attackPercent = cassetteAttackMode ? sumNonCassette('attackPercent') : sum('attackPercent');
+  let attackFlat = cassetteAttackMode
+    ? cassetteAttackBonus + sumNonCassette('attackFlat')
+    : sum('attackFlat');
+  const attackCalibration = Number(config.attackCalibration) || 0;
+  if (cassetteAttackMode && cassetteAttackBonus) {
+    contributions.attackPercent = contributions.attackPercent.filter((x) => x.group !== 'cassette');
+    contributions.attackFlat = contributions.attackFlat.filter((x) => x.group !== 'cassette');
+    contributions.attackFlat.push({ source: '空幕·攻击力（属性详情总值）', value: cassetteAttackBonus, percent: false, group: 'cassette' });
+  }
+  attackFlat += attackCalibration;
+  if (attackCalibration) contributions.attackFlat.push({ source: `已更新角色真实攻击力 · 反推补正 ${attackCalibration > 0 ? '+' : ''}${attackCalibration}`, value: attackCalibration, percent: false, group: 'other' });
   const combatAttack = baseAttack * (1 + attackPercent) + attackFlat;
 
   // 基础伤害区

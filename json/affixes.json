@@ -52,6 +52,45 @@
   ],
   "affixPool": [
     {
+      "id": "hpFlat",
+      "stat": "hpFlat",
+      "label": "生命值",
+      "default": 1000,
+      "options": [
+        {
+          "label": "1000",
+          "value": 1000
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "attackFlat",
+      "stat": "attackFlat",
+      "label": "攻击力",
+      "default": 80,
+      "options": [
+        {
+          "label": "80",
+          "value": 80
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "defFlat",
+      "stat": "defFlat",
+      "label": "防御力",
+      "default": 80,
+      "options": [
+        {
+          "label": "80",
+          "value": 80
+        }
+      ],
+      "percent": false
+    },
+    {
       "id": "critRate",
       "stat": "critRate",
       "label": "暴击率",
@@ -76,45 +115,6 @@
         }
       ],
       "percent": true
-    },
-    {
-      "id": "attackPercent",
-      "stat": "attackPercent",
-      "label": "攻击力%",
-      "default": 12.5,
-      "options": [
-        {
-          "label": "12.5%",
-          "value": 12.5
-        }
-      ],
-      "percent": true
-    },
-    {
-      "id": "generalBonus",
-      "stat": "generalBonus",
-      "label": "通用伤害",
-      "default": 10,
-      "options": [
-        {
-          "label": "10%",
-          "value": 10
-        }
-      ],
-      "percent": true
-    },
-    {
-      "id": "attackFlat",
-      "stat": "attackFlat",
-      "label": "攻击力",
-      "default": 80,
-      "options": [
-        {
-          "label": "80",
-          "value": 80
-        }
-      ],
-      "percent": false
     },
     {
       "id": "fusionFlat",
@@ -143,74 +143,9 @@
       "percent": false
     },
     {
-      "id": "hpPercent",
-      "stat": "hpPercent",
-      "label": "生命值%",
-      "default": 12.5,
-      "options": [
-        {
-          "label": "12.5%",
-          "value": 12.5
-        }
-      ],
-      "percent": true
-    },
-    {
-      "id": "hpFlat",
-      "stat": "hpFlat",
-      "label": "生命值",
-      "default": 1000,
-      "options": [
-        {
-          "label": "1000",
-          "value": 1000
-        }
-      ],
-      "percent": false
-    },
-    {
-      "id": "defPercent",
-      "stat": "defPercent",
-      "label": "防御力%",
-      "default": 17.5,
-      "options": [
-        {
-          "label": "17.5%",
-          "value": 17.5
-        }
-      ],
-      "percent": true
-    },
-    {
-      "id": "defFlat",
-      "stat": "defFlat",
-      "label": "防御力",
-      "default": 80,
-      "options": [
-        {
-          "label": "80",
-          "value": 80
-        }
-      ],
-      "percent": false
-    },
-    {
-      "id": "chargeEfficiency",
-      "stat": "chargeEfficiency",
-      "label": "充能效率",
-      "default": 10,
-      "options": [
-        {
-          "label": "10%",
-          "value": 10
-        }
-      ],
-      "percent": true
-    },
-    {
-      "id": "healBonus",
-      "stat": "healBonus",
-      "label": "治疗加成",
+      "id": "generalBonus",
+      "stat": "generalBonus",
+      "label": "通用伤害增强",
       "default": 10,
       "options": [
         {

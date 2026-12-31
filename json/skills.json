@@ -1507,5 +1507,26 @@
       ],
       "computable": true
     }
+  ],
+  "correctionLog": [
+    {
+      "date": "2026-12-31",
+      "status": "已撤销误判校正，恢复原始值",
+      "note": "此前误把 Lv.10 原始倍率与 mysqil 默认显示的 Lv.1 对比，误判为 ×2 并做了 ÷2；经逐级核对，DBF 表 Lv.1 与 mysqil Lv.1 完全一致（血宴入梦时 60.3%×3+519%、焚天烬灭舞 125.1%+294.9%、蚀心/鸩火 1.5%），原始表从未 ×2，现已全部还原。",
+      "source": "https://wiki.mysqil.com/characters/canhong"
+    }
+  ],
+  "multiplierModifiers": [
+    {
+      "id": "resonance3",
+      "name": "共鸣 3 · 猩红盛宴",
+      "skills": [
+        "焚天烬灭舞",
+        "血宴入梦时"
+      ],
+      "multiplier": 1.2,
+      "condition": "resonance.level >= 3",
+      "source": "https://wiki.mysqil.com/characters/canhong"
+    }
   ]
 }
