@@ -48,6 +48,84 @@
       "label": "倾陷强度",
       "default": 180,
       "percent": false
+    },
+    {
+      "id": "cosmosBonus",
+      "stat": "cosmosBonus",
+      "label": "光属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "natureBonus",
+      "stat": "natureBonus",
+      "label": "灵属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "chaosBonus",
+      "stat": "chaosBonus",
+      "label": "暗属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "animaBonus",
+      "stat": "animaBonus",
+      "label": "相属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "psycheBonus",
+      "stat": "psycheBonus",
+      "label": "魂属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "mentalBonus",
+      "stat": "mentalBonus",
+      "label": "心灵伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
     }
   ],
   "affixPool": [

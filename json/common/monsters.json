@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "gameDataVersion": "1.5.4",
+  "sources": [
+    "https://static.nanoka.cc/nte/1.5.4/zh/monster/Boss_07_BP.json",
+    "https://yuanaruru.com/nte-wiki/zh-cn/systems/combat/",
+    "https://bbs.nga.cn/read.php?tid=46659382"
+  ],
+  "generalRules": {
+    "defenseNormal": "600 + 6 × 敌人等级（80 级 = 1080）",
+    "defenseAbyss": "540 + 6 × 敌人等级（90 级 = 1080，视同低 10 级）",
+    "defenseDouble": "开放世界空铠甲、后街拳王、天台拳王约为同级其他敌人的两倍",
+    "resistanceWeakness": 0.16,
+    "resistanceNormal": 0.2,
+    "resistanceEmptyArmor": 0.28,
+    "abyssRules": "轨外之境：节理环线无弱点（0% / 其余 20%）；特别路线弱点 10% / 其余 30%；防御 540+6×等级（视同低 10 级）",
+    "weaknessRule": "伤害属性跟随角色属性；与怪物 weakness 相同则取 weaknessResistance，否则取 normalResistance"
+  },
+  "presets": [
+    {
+      "id": "serenetti_world80",
+      "name": "塞润尼缇（大世界 Lv.80）· 默认",
+      "monsterId": "Boss_07_BP_WorldBoss",
+      "dataPack": "Boss_07_BP_WorldBoss_DataPack7",
+      "level": 80,
+      "baseDefense": 1080,
+      "weakness": "咒",
+      "weaknessResistance": 0.16,
+      "normalResistance": 0.2,
+      "resistances": {
+        "光": 0.2,
+        "相": 0.2,
+        "暗": 0.2,
+        "灵": 0.2,
+        "魂": 0.2,
+        "咒": 0.16,
+        "心灵": 0.2
+      },
+      "hp": 1533949,
+      "atk": 2647,
+      "unbalMax": 70,
+      "confidence": "高（游戏资料 1.5.4 实表）",
+      "worldLevelDefense": {
+        "25": 750,
+        "35": 810,
+        "45": 870,
+        "55": 930,
+        "65": 990,
+        "70": 1020,
+        "75": 1050,
+        "80": 1080
+      }
+    },
+    {
+      "id": "serenetti_h6",
+      "name": "塞润尼缇（沉默花园高危6 · Lv.90）",
+      "level": 90,
+      "baseDefense": null,
+      "weakness": "咒",
+      "weaknessResistance": 0.16,
+      "normalResistance": 0.2,
+      "unbalMax": 70,
+      "confidence": "中（等级/防御按通用式推定）"
+    },
+    {
+      "id": "generic_80",
+      "name": "通用 80 级敌人（大世界）",
+      "level": 80,
+      "baseDefense": 1080,
+      "weakness": null,
+      "weaknessResistance": 0.2,
+      "normalResistance": 0.2,
+      "confidence": "高（游戏资料 1.5.4 通用式 600+6×80 = 1080，全属性 20%）"
+    },
+    {
+      "id": "generic_90",
+      "name": "通用 90 级敌人",
+      "level": 90,
+      "baseDefense": null,
+      "weakness": null,
+      "weaknessResistance": 0.2,
+      "normalResistance": 0.2,
+      "confidence": "中（NGA / yuanaruru 通用规则）"
+    },
+    {
+      "id": "abyss_90",
+      "name": "轨外之境（深渊）Lv.90 · 节理环线",
+      "level": 90,
+      "baseDefense": 1080,
+      "weakness": null,
+      "weaknessResistance": 0.2,
+      "normalResistance": 0.2,
+      "confidence": "中（游戏资料 1.5.4：防御 540+6×90=1080 视同低 10 级；节理环线无弱点 20%；特别路线另为 10%/30%）"
+    }
+  ]
+}

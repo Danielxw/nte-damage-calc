@@ -67,6 +67,11 @@
       "setStacks": 6,
       "cassetteMainId": "elementalBonus",
       "affixTotals": []
+    },
+    "unbalanceAwakeningBonus": {
+      "awaken": 5,
+      "value": 3.0,
+      "label": "5 觉·花开见血（全队倾陷伤害 +300%）"
     }
   },
   "levelTable": {

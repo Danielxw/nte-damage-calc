@@ -1,0 +1,44 @@
+[
+  {
+    "id": "canhong",
+    "name": "残虹",
+    "codename": "Zankou",
+    "element": "咒",
+    "rarity": "S",
+    "arcType": "气态弧盘",
+    "role": "主C · 前排",
+    "image": "assets/characters/canhong.webp",
+    "color": "#e45786",
+    "page": "characters/canhong.html",
+    "data": "json/characters/canhong.json",
+    "common": [
+      "json/common/monsters.json",
+      "json/common/cassettes.json",
+      "json/common/affixes.json",
+      "json/common/furniture.json",
+      "json/common/puka.json",
+      "json/common/reactions.json"
+    ]
+  },
+  {
+    "id": "nitsa",
+    "name": "妮夏",
+    "codename": "Nitsa",
+    "element": "魂",
+    "rarity": "S",
+    "arcType": "固态弧盘",
+    "role": "主C",
+    "image": "assets/characters/nitsa.webp",
+    "color": "rgb(51, 102, 204)",
+    "page": "characters/nitsa.html",
+    "data": "json/characters/nitsa.json",
+    "common": [
+      "json/common/monsters.json",
+      "json/common/cassettes.json",
+      "json/common/affixes.json",
+      "json/common/furniture.json",
+      "json/common/puka.json",
+      "json/common/reactions.json"
+    ]
+  }
+]

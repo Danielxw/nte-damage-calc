@@ -39,7 +39,7 @@
       "effects": [
         {
           "piece": 2,
-          "stat": "elementalBonus",
+          "stat": "psycheBonus",
           "value": 0.1,
           "note": "2 件：魂属性异能伤害 +10%"
         },
@@ -47,14 +47,9 @@
           "piece": 4,
           "stat": "generalBonus",
           "value": 0.18,
-          "note": "4 件：造成的伤害 +18%"
-        },
-        {
-          "piece": 4,
-          "stat": "generalBonus",
-          "value": 0.18,
+          "conditionValue": 0.36,
           "condition": "infusionOrDarkstar",
-          "note": "攻击受「黯星」或「浸染」影响的单位时，提升至 +36%"
+          "note": "4 件：造成的伤害 +18%；攻击受「黯星」或「浸染」影响的单位时，提升至 +36%"
         }
       ]
     },
@@ -71,7 +66,7 @@
       "effects": [
         {
           "piece": 2,
-          "stat": "elementalBonus",
+          "stat": "chaosBonus",
           "value": 0.1,
           "note": "2 件：暗属性异能伤害 +10%"
         },
@@ -127,7 +122,7 @@
       "effects": [
         {
           "piece": 2,
-          "stat": "elementalBonus",
+          "stat": "animaBonus",
           "value": 0.1,
           "note": "2 件：相属性异能伤害 +10%"
         },
@@ -159,7 +154,7 @@
       "effects": [
         {
           "piece": 2,
-          "stat": "elementalBonus",
+          "stat": "cosmosBonus",
           "value": 0.1,
           "note": "2 件：光属性异能伤害 +10%"
         },
@@ -184,7 +179,7 @@
       "effects": [
         {
           "piece": 2,
-          "stat": "elementalBonus",
+          "stat": "natureBonus",
           "value": 0.1,
           "note": "2 件：灵属性异能伤害 +10%"
         },

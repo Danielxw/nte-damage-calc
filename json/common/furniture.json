@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "otherBuffPresets": [
+    {
+      "id": "custom_other",
+      "name": "其他来源",
+      "stat": "generalBonus",
+      "value": 0
+    }
+  ],
+  "anomalyFurniture": [
+    {
+      "id": "nameless_blade",
+      "name": "无名刃",
+      "stat": "attackFlat",
+      "perLevel": 2,
+      "maxLevel": 10,
+      "defaultLevel": 10,
+      "note": "上阵角色攻击力 +2/级"
+    },
+    {
+      "id": "empty_armor",
+      "name": "空铠甲",
+      "stat": "defFlat",
+      "perLevel": 3,
+      "maxLevel": 10,
+      "defaultLevel": 10,
+      "note": "上阵角色防御力 +3/级"
+    },
+    {
+      "id": "resting_boxer",
+      "name": "休憩的拳王",
+      "stat": "critDamage",
+      "perLevel": 0.004,
+      "maxLevel": 10,
+      "defaultLevel": 6,
+      "note": "上阵角色暴击伤害 +0.4%/级"
+    }
+  ]
+}

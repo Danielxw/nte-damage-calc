@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": "https://yuanaruru.com/nte-wiki/zh-cn/systems/combat/ ; https://yuanaruru.com/nte-wiki/zh-cn/systems/esper-cycles/ ; https://github.com/ternary-chen/NTE-Drive-Calc/blob/main/docs/reference/damage/coverage.md ; https://bbs.nga.cn/read.php?tid=46659382",
+  "tierRule": "档位 = floor((角色等级 - 1) / 5)，共 16 档（1–5、6–10、...、76–80）",
+  "coefficient": {
+    "fusionStrengthDivisor": 600,
+    "inclinationStrengthDivisor": 300,
+    "unbalanceMaxDivisor": 3,
+    "overlayBase": 0.20,
+    "overlayFusionFactor": 0.24,
+    "overlayFusionDivisor": 180,
+    "darkstarCritRate": 0.5
+  },
+  "unbalanceBaseByLevel": {
+    "1": 91, "10": 114, "20": 140, "30": 257, "40": 462,
+    "50": 854, "60": 1440, "70": 2384, "80": 3603,
+    "note": "游戏资料 1.5.4 锚点；非锚点等级按相邻锚点线性插值（中置信）"
+  },
+  "reactionBaseTiers16": {
+    "creation": [80, 120, 200, 300, 400, 600, 800, 1000, 1700, 2200, 3600, 5000, 6000, 7000, 8000, 9000],
+    "ignition": [20, 35, 60, 90, 120, 180, 240, 300, 510, 660, 1080, 1500, 1800, 2100, 2400, 2700],
+    "darkstar": [400, 600, 1000, 1500, 2000, 3000, 4000, 5000, 8500, 11000, 18000, 25000, 30000, 35000, 40000, 45000]
+  },
+  "notes": [
+    "倾陷伤害 = 等级基础值 × (1 + 倾陷强度/300 + 倾陷伤害加成) × (敌人倾陷值上限/3) × 防御区 × 抗性区；无暴击区、无增伤区、不吃攻击力；全队四名角色各自算一份再相加。",
+    "创生花 = 基础 × (1 + 环合强度/600) × 防御区 × 抗性区。",
+    "浊燃每秒 = 基础 × (1 + 环合强度/600) × 暴击区(固定50%暴击率) × 防御区 × 抗性区。",
+    "黯星 = 基础 × (1 + 环合强度/600) × 心灵伤害抗性区；无防御区、无暴击区。",
+    "覆纹追加 = 该次命中伤害 × (20% + 24% × 环合强度/(环合强度+180))；浸染易伤 = 伤害 × (1 + 20% + 24% × 环合强度/(环合强度+180))。",
+    "所有反应都不受伤害加成影响；迪亚波罗斯 4 件降暗抗 12% 按 NGA 抗性区公式 (1-(0.20-0.12)=0.92) 计算，而非 11.84%。"
+  ]
+}

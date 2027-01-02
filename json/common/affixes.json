@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "cassetteMain": [
+    {
+      "id": "attackPercent",
+      "label": "攻击力百分比",
+      "default": 37.5,
+      "percent": true
+    },
+    {
+      "id": "critRate",
+      "label": "暴击率",
+      "default": 30,
+      "percent": true
+    },
+    {
+      "id": "critDamage",
+      "label": "暴击伤害",
+      "default": 60,
+      "percent": true
+    },
+    {
+      "id": "elementalBonus",
+      "label": "咒属性伤害",
+      "default": 37.5,
+      "percent": true
+    },
+    {
+      "id": "hpPercent",
+      "label": "生命值百分比",
+      "default": 37.5,
+      "percent": true
+    },
+    {
+      "id": "defPercent",
+      "label": "防御力百分比",
+      "default": 52.5,
+      "percent": true
+    },
+    {
+      "id": "fusionFlat",
+      "label": "环合强度",
+      "default": 180,
+      "percent": false
+    },
+    {
+      "id": "inclinationFlat",
+      "label": "倾陷强度",
+      "default": 180,
+      "percent": false
+    },
+    {
+      "id": "cosmosBonus",
+      "stat": "cosmosBonus",
+      "label": "光属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "natureBonus",
+      "stat": "natureBonus",
+      "label": "灵属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "chaosBonus",
+      "stat": "chaosBonus",
+      "label": "暗属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "animaBonus",
+      "stat": "animaBonus",
+      "label": "相属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "psycheBonus",
+      "stat": "psycheBonus",
+      "label": "魂属性伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    },
+    {
+      "id": "mentalBonus",
+      "stat": "mentalBonus",
+      "label": "心灵伤害",
+      "default": 37.5,
+      "percent": true,
+      "options": [
+        {
+          "label": "37.5%",
+          "value": 37.5
+        }
+      ]
+    }
+  ],
+  "affixPool": [
+    {
+      "id": "hpFlat",
+      "stat": "hpFlat",
+      "label": "生命值",
+      "default": 1000,
+      "options": [
+        {
+          "label": "1000",
+          "value": 1000
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "attackFlat",
+      "stat": "attackFlat",
+      "label": "攻击力",
+      "default": 80,
+      "options": [
+        {
+          "label": "80",
+          "value": 80
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "defFlat",
+      "stat": "defFlat",
+      "label": "防御力",
+      "default": 80,
+      "options": [
+        {
+          "label": "80",
+          "value": 80
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "critRate",
+      "stat": "critRate",
+      "label": "暴击率",
+      "default": 10,
+      "options": [
+        {
+          "label": "10%",
+          "value": 10
+        }
+      ],
+      "percent": true
+    },
+    {
+      "id": "critDamage",
+      "stat": "critDamage",
+      "label": "暴击伤害",
+      "default": 20,
+      "options": [
+        {
+          "label": "20%",
+          "value": 20
+        }
+      ],
+      "percent": true
+    },
+    {
+      "id": "fusionFlat",
+      "stat": "fusionFlat",
+      "label": "环合强度",
+      "default": 60,
+      "options": [
+        {
+          "label": "60",
+          "value": 60
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "inclinationFlat",
+      "stat": "inclinationFlat",
+      "label": "倾陷强度",
+      "default": 60,
+      "options": [
+        {
+          "label": "60",
+          "value": 60
+        }
+      ],
+      "percent": false
+    },
+    {
+      "id": "generalBonus",
+      "stat": "generalBonus",
+      "label": "通用伤害增强",
+      "default": 10,
+      "options": [
+        {
+          "label": "10%",
+          "value": 10
+        }
+      ],
+      "percent": true
+    }
+  ],
+  "driveGridCells": 20,
+  "driveTypes": [
+    {
+      "id": 2,
+      "cells": 2,
+      "label": "Ⅱ型（2 格）"
+    },
+    {
+      "id": 3,
+      "cells": 3,
+      "label": "Ⅲ型（3 格）"
+    },
+    {
+      "id": 4,
+      "cells": 4,
+      "label": "Ⅳ型（4 格）"
+    }
+  ],
+  "driveShapes": [
+    {
+      "id": 0,
+      "type": 2,
+      "cells": 2,
+      "code": "cell2_style1_1_Orange",
+      "label": "Ⅱ型·横2格"
+    },
+    {
+      "id": 1,
+      "type": 2,
+      "cells": 2,
+      "code": "cell2_style2_1_Orange",
+      "label": "Ⅱ型·竖2格"
+    },
+    {
+      "id": 2,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style1_1_Orange",
+      "label": "Ⅲ型·横3格"
+    },
+    {
+      "id": 3,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style2_1_Orange",
+      "label": "Ⅲ型·竖3格"
+    },
+    {
+      "id": 4,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style3_1_Orange",
+      "label": "Ⅲ型·L形左上"
+    },
+    {
+      "id": 5,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style4_1_Orange",
+      "label": "Ⅲ型·L形右上"
+    },
+    {
+      "id": 6,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style5_1_Orange",
+      "label": "Ⅲ型·L形左下"
+    },
+    {
+      "id": 7,
+      "type": 3,
+      "cells": 3,
+      "code": "cell3_style6_1_Orange",
+      "label": "Ⅲ型·L形右下"
+    },
+    {
+      "id": 8,
+      "type": 4,
+      "cells": 4,
+      "code": "cell4_style1_1_Orange",
+      "label": "Ⅳ型·横4格"
+    },
+    {
+      "id": 9,
+      "type": 4,
+      "cells": 4,
+      "code": "cell4_style2_1_Orange",
+      "label": "Ⅳ型·竖4格"
+    },
+    {
+      "id": 10,
+      "type": 4,
+      "cells": 4,
+      "code": "cell4_style5_1_Orange",
+      "label": "Ⅳ型·Z形横向"
+    },
+    {
+      "id": 11,
+      "type": 4,
+      "cells": 4,
+      "code": "cell4_style6_1_Orange",
+      "label": "Ⅳ型·Z形竖向"
+    }
+  ],
+  "driveMainByType": {
+    "2": {
+      "attackFlat": 42,
+      "hpFlat": 560
+    },
+    "3": {
+      "attackFlat": 63,
+      "hpFlat": 840
+    },
+    "4": {
+      "attackFlat": 84,
+      "hpFlat": 1120
+    }
+  },
+  "driveSubMaxGold3": {
+    "attackPercent": 0.0375,
+    "attackFlat": 24,
+    "critRate": 0.03,
+    "critDamage": 0.06,
+    "generalBonus": 0.03,
+    "fusionFlat": 18,
+    "inclinationFlat": 18
+  },
+  "driveSpecialEffects": [
+    {
+      "id": "critDamage16",
+      "label": "Ⅲ型·暴击伤害 +16%",
+      "stat": "critDamage",
+      "value": 0.16,
+      "percent": true
+    },
+    {
+      "id": "attackPercent10",
+      "label": "攻击力 +10%",
+      "stat": "attackPercent",
+      "value": 0.1,
+      "percent": true
+    },
+    {
+      "id": "critRate8",
+      "label": "暴击率 +8%",
+      "stat": "critRate",
+      "value": 0.08,
+      "percent": true
+    },
+    {
+      "id": "generalBonus10",
+      "label": "通用伤害 +10%",
+      "stat": "generalBonus",
+      "value": 0.1,
+      "percent": true
+    },
+    {
+      "id": "fusionFlat30",
+      "label": "环合强度 +30",
+      "stat": "fusionFlat",
+      "value": 30,
+      "percent": false
+    },
+    {
+      "id": "inclinationFlat30",
+      "label": "倾陷强度 +30",
+      "stat": "inclinationFlat",
+      "value": 30,
+      "percent": false
+    }
+  ],
+  "driveTotalStats": [
+    {
+      "stat": "attackPercent",
+      "label": "攻击力%",
+      "percent": true,
+      "weight": 1
+    },
+    {
+      "stat": "critRate",
+      "label": "暴击率",
+      "percent": true,
+      "weight": 1
+    },
+    {
+      "stat": "critDamage",
+      "label": "暴击伤害",
+      "percent": true,
+      "weight": 1
+    },
+    {
+      "stat": "generalBonus",
+      "label": "通用伤害",
+      "percent": true,
+      "weight": 0.6
+    },
+    {
+      "stat": "attackFlat",
+      "label": "攻击力",
+      "percent": false,
+      "weight": 0.4
+    },
+    {
+      "stat": "fusionFlat",
+      "label": "环合强度",
+      "percent": false,
+      "weight": 0.3
+    },
+    {
+      "stat": "inclinationFlat",
+      "label": "倾陷强度",
+      "percent": false,
+      "weight": 0.3
+    }
+  ]
+}

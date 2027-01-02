@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": 1,
+  "verification": {
+    "verified": [
+      "Lv.80 角色白字：生命 15,756 / 攻击 652 / 防御 897；弧盘 e8=Q# 基础攻击 570 → 角色+弧盘基础攻击合计 1,222（用户游戏内面板实测，与 NTE Akademiya 652/15756/897 完全一致，Prydwen/yuanaruru 的 676 错误，676+570=1246 比游戏多 24）",
+      "魂属性 · 固态弧盘（yuanaruru / ntestation / Prydwen / Game8）",
+      "E8=Q# 弧盘 1~80 级数值与 R1~R5 效果（Game8）",
+      "Lv.10 全部技能倍率（Icy Veins / yuanaruru / ntestation），1~13 级由残虹通用等级曲线推导",
+      "觉醒 1~6 与共鸣 3/6 文本（yuanaruru / ntestation / Prydwen / Icy Veins）",
+      "空幕特性：每装配一个Ⅱ型驱动，攻击力 +7.5%（yuanaruru / ntestation）"
+    ],
+    "missing": [
+      "Lv.80 基础生命值与基础防御力（Everness 9516/406/542 为未突破 0.6 倍值，不采用；当前留 0）",
+      "Lv.1~20 逐级生命/防御模板（当前留 0），攻击力按 Lv.80=676 与残虹比例推定",
+      "Lv.1~20 逐级生命/防御/攻击模板（目前仅 Lv.80 已核对）",
+      "资源层具体实战层数需玩家按手法自填（凝实情感 0~3、重塑的自我 0~5、焕然的决心 0~5）"
+    ],
+    "mechanicsNotes": {
+      "flashTrigger": "通过「援护技」触发魂属性相关异能环合时，前台角色与妮夏各获得 1 层「魂伤与心灵伤 +10%」（30 秒，至多 2 层），并各额外造成 2 次 600% 角色攻击力的心灵伤害（视为变轨技能，18 秒冷却）→ 一次触发共 4 段，前台与妮夏各 2 段。",
+      "flashStacks": "妮夏既为前台又为妮夏本人时，两层都落在妮夏身上（2 层 = +20%）；其他角色为前台时，妮夏 1 层（+10%）、前台 1 层（+10%）。第二次触发（间隔 ≥18 秒，30 秒内）才会叠到 2 层。",
+      "darkstarReaction": "① 黯星反应伤害 = 80 级基础 45,000 × (1 + 采用者环合强度/600) × 心灵抗性区；无防御区/暴击区/增伤区；采用参与双方最终效果较高者（环合强度）；H=19 → 37,140。一次环合爆炸 2 次：环合挂的第 1 个黯星 + 闪将追加后由妮夏重挂的第 2 个黯星。",
+      "darkstarBonus": "② 闪将·黯星追加 = min(黯星期间目标累计伤害 × 12%, 800 × 妮夏角色基础攻击力)；心灵伤害，不受其他伤害增减益影响；累计不包含触发该黯星的援护技伤害；追加后妮夏再施加 1 次黯星（该次不再触发追加）。",
+      "resonance6Crit": "共鸣 6「重塑『我』的模样」：释放「心渊的囚兽」时按当时「重塑的自我」与「焕然的决心」层数，每层使暴击伤害 +10%、持续 30 秒、至多 5 层（+50%）；该暴伤为全技能共享增益，释放大招后所有伤害均吃到，并非只作用于大招。",
+      "levelCurve": "全部技能倍率直接取自 ntestation 微件官方逐级实表（GA_Nitsa_Melee / Skill / UltraSkill / QTE，Lv.1~11），零推算。援护技官方表到 Lv.10，共鸣 3 不提升援护技等级。",
+      "flash600": "③ 闪将 600% 心灵追击单段 = 600% × 各自战斗攻击力 × 各自【心灵】增伤区 × 心灵抗性区 × 暴击区（不可用当前所选技能段的属性增伤区代替）。面板「通用伤害增强」已含恶魔之血 4 件基础 18%；环合触发黯星后 4 件条件将 18% 提升至 36%（额外 +18%）。妮夏心灵增伤区 = 1 + 面板通用 + 条件追加18% + 面板心灵 + 闪将层数×10%；前台若有不显示于面板的临时攻击力（如安魂曲「恶魔的礼物」15 秒）需填实际生效值。",
+      "checkmate": "「将军」招式开始时根据凝实情感层数获得增益（20 秒）：1 层攻击力 +7.5%、2 层暴击伤害 +10%、3 层心灵伤害 +12%；招式结束后消耗所有凝实情感并获得等量「焕然的决心」。「将军」每层凝实情感额外伤害（心灵）428.69% × 层数（至多 3 层）。",
+      "zeroErrorBaselines": [
+        "妮夏满环合切达芙蒂尔（前台=妮夏，2 层闪将，H=19）：2217.9×6×(1+44%+16%+18%+20%=1.98)×0.80=21,078 非暴、×3.19=67,241 暴；达芙蒂尔不产生追击段；黯星 37,140×2。",
+        "安魂曲流程 1 层闪将：妮夏 2217.9×6×1.88×0.80=20,014、×3.19=63,845；安魂曲 2088.31×6×1.46×2.15×0.80=31,465（恶魔的礼物隐藏攻击力 +47.31）；2 层闪将时 21,078/67,241 与 33,779×2。",
+        "闪将·黯星追加：82,015×12%=9,841、155,877×12%=18,705 与实战吻合。"
+      ]
+    }
+  },
+  "characters": {
+    "character": {
+      "id": 1078,
+      "name": "妮夏",
+      "codename": "Nitsa",
+      "element": "魂",
+      "attributes": [
+        "魂",
+        "心灵"
+      ],
+      "rarity": "S",
+      "arcType": "固态弧盘",
+      "level": 80,
+      "baseStats": {
+        "hp": 15756,
+        "atk": 652,
+        "def": 897
+      },
+      "defaultPanel": {
+        "critRate": 0.05,
+        "critDamage": 0.5,
+        "baseFusionStrength": 0
+      },
+      "passiveEffects": [],
+      "passives": [
+        {
+          "name": "闪将",
+          "desc": "通过「援护技」触发魂属性相关异能环合时，前台角色和妮夏各获得 1 层魂伤与心灵伤害 +10%（30 秒，至多 2 层），并各额外造成 2 次 600% 角色攻击力的心灵伤害（视为变轨技能，每 18 秒 1 次）。「黯星」强化：黯星结束时按期间累计伤害的 12% 追加心灵伤害（上限 800×基础攻击力），并重新施加 1 次黯星。"
+        },
+        {
+          "name": "双将",
+          "desc": "进入「超共感状态」时攻击力 +7.5%（30 秒）；队伍含暗属性角色时，「超共感」额外施加 1 次「黯星」。"
+        }
+      ],
+      "driveSpecial": {
+        "type": 2,
+        "stat": "attackPercent",
+        "value": 0.075,
+        "label": "每装配一个Ⅱ型驱动，攻击力 +7.5%"
+      },
+      "driveSpecialInPanel": true,
+      "gridId": "zankou",
+      "mechanicsUi": "nitsa",
+      "mechanicsRules": [
+        {
+          "flag": "flashGeneral",
+          "perStack": "flashBonusStacks",
+          "maxStacks": 2,
+          "stat": "psycheBonus",
+          "value": 0.1,
+          "source": "被动·闪将（魂伤 +10%/层）"
+        },
+        {
+          "flag": "flashGeneral",
+          "perStack": "flashBonusStacks",
+          "maxStacks": 2,
+          "stat": "mentalBonus",
+          "value": 0.1,
+          "source": "被动·闪将（心灵伤 +10%/层）"
+        },
+        {
+          "awaken": 2,
+          "stat": "critRate",
+          "value": 0.12,
+          "source": "2 觉"
+        },
+        {
+          "awaken": 1,
+          "fromMechanics": "phaseMentalResIgnore",
+          "stat": "mentalResistanceIgnore",
+          "source": "1 觉·星坠于初春的雪（将军后降心灵抗 4%/层，25 秒）"
+        },
+        {
+          "awaken": 1,
+          "fromMechanics": "phasePsycheResIgnore",
+          "stat": "psycheResistanceIgnore",
+          "source": "1 觉·星坠于初春的雪（心灵的破绽后降魂抗 4%/层，25 秒）"
+        },
+        {
+          "fromMechanics": "ultimateReforgedResIgnore",
+          "stat": "psycheResistanceIgnore",
+          "skillIncludes": "心渊的囚兽",
+          "source": "重塑的自我（每层无视魂抗 4%）"
+        },
+        {
+          "fromMechanics": "ultimateResolveResIgnore",
+          "stat": "mentalResistanceIgnore",
+          "skillIncludes": "心渊的囚兽",
+          "source": "焕然的决心（每层无视心灵抗 4%）"
+        },
+        {
+          "awaken": 5,
+          "perStack": "consumedStacks",
+          "maxStacks": 3,
+          "stat": "defPercent",
+          "value": 0.1,
+          "source": "5 觉·告别童话的蜃景（消耗凝实情感后防御 +10%/层）"
+        },
+        {
+          "fromMechanics": "checkmateAtk",
+          "stat": "attackPercent",
+          "source": "将军·1 层攻击力提升"
+        },
+        {
+          "fromMechanics": "checkmateCritDamage",
+          "stat": "critDamage",
+          "source": "将军·2 层暴击伤害 +10%"
+        },
+        {
+          "fromMechanics": "checkmateMental",
+          "stat": "mentalBonus",
+          "source": "将军·3 层心灵伤害 +12%"
+        },
+        {
+          "perStack": "resourceTotal",
+          "maxStacks": 5,
+          "stat": "generalBonus",
+          "value": 0.04,
+          "source": "重塑/决心合计每层（4 觉口径 +4% 伤害）"
+        },
+        {
+          "flag": "resonance6Active",
+          "perStack": "resourceTotal",
+          "maxStacks": 5,
+          "stat": "critDamage",
+          "value": 0.1,
+          "source": "共鸣 6 · 释放心渊的囚兽后全体暴伤 +10%/层（30 秒）"
+        },
+        {
+          "awaken": 6,
+          "flag": "hyperempathy",
+          "stat": "attackPercent",
+          "value": 0.2,
+          "source": "6 觉·此刻，见我如我（超共感）"
+        },
+        {
+          "flag": "hyperempathy",
+          "stat": "attackPercent",
+          "value": 0.075,
+          "source": "被动·双将（超共感）"
+        }
+      ],
+      "maxBondBonus": {
+        "stat": "critDamage",
+        "value": 0.08,
+        "label": "角色满级好感度"
+      },
+      "defaultBuild": {
+        "arcId": "e8_eq",
+        "arcLevel": 80,
+        "arcRefinement": 1,
+        "moduleSetId": "devils_blood_curse",
+        "setStacks": 6,
+        "cassetteMainId": "psycheBonus",
+        "cassetteMainValue": 37.5,
+        "affixTotals": []
+      }
+    },
+    "levelTable": {
+      "tiers": [
+        {
+          "level": 0,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 10,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 20,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 30,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 40,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 50,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 60,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 70,
+          "hp": null,
+          "atk": null,
+          "def": null
+        },
+        {
+          "level": 80,
+          "hp": 15756,
+          "atk": 652,
+          "def": 897
+        }
+      ],
+      "max": {
+        "hp": 15756,
+        "atk": 652,
+        "def": 897
+      },
+      "note": "Lv.80 为游戏内面板实测；0~70 每 10 级档待游戏内读取（null 表示未核对，不推定）"
+    },
+    "awakening": [
+      {
+        "level": 1,
+        "name": "星坠于初春的雪",
+        "effects": [],
+        "extra": "战斗开始获得 100 点逸散思绪；「将军」每层凝实情感降低目标 4% 心灵抗性，「心灵的破绽」触发时降低 4% 魂属性抗性，各持续 25 秒，至多 3 层。"
+      },
+      {
+        "level": 2,
+        "name": "被深爱着的空壳",
+        "effects": [],
+        "extra": "暴击率提升 12%；「诱发恐惧」/进入超共感/触发心灵的破绽时吸附附近敌人。"
+      },
+      {
+        "level": 3,
+        "name": "相遇，然后离别",
+        "effects": [],
+        "extra": "「将军」与「心灵的破绽」中每层凝实情感伤害倍率提升 50%；仅命中 1 个目标时额外造成 1 次 36% 当前凝实情感倍率的伤害。"
+      },
+      {
+        "level": 4,
+        "name": "用哭号宣告诞生",
+        "effects": [],
+        "extra": "获得「重塑的自我」或「焕然的决心」时伤害 +4%（30 秒，至多 5 层）。"
+      },
+      {
+        "level": 5,
+        "name": "告别童话的蜃景",
+        "effects": [],
+        "extra": "「封锁」抗打断 +50%；每消耗 1 层凝实情感回复 300% 基础攻击力生命，并使防御力 +10%（20 秒，至多 3 层）。"
+      },
+      {
+        "level": 6,
+        "name": "此刻，见我如我",
+        "effects": [],
+        "extra": "进入「超共感状态」时攻击力 +20%（30 秒），超共感期间抗打断 +80%。"
+      }
+    ],
+    "resonance": [
+      {
+        "level": 3,
+        "name": "解开「心」的谜题",
+        "effects": [],
+        "extra": "「封锁」「诱发恐惧」「心渊的囚兽」技能等级 +1；「心渊的囚兽」基础倍率与两种额外伤害倍率 +40%；战斗开始获得 3 层「重塑的自我」与 3 层「焕然的决心」。"
+      },
+      {
+        "level": 6,
+        "name": "重塑「我」的模样",
+        "effects": [],
+        "extra": "「诱发恐惧」「最后的拼图」获得 1 层焕然的决心；队友使用援护技/极轨终结获得 1 层重塑的自我；释放「心渊的囚兽」时每层使暴击伤害 +10%（30 秒，至多 5 层）。"
+      }
+    ],
+    "extinguishMaxDotStacks": 0
+  },
+  "arcs": {
+    "arcs": [
+      {
+        "id": "e8_eq",
+        "name": "e8=Q#（专武）",
+        "rarity": "S",
+        "arcType": "固态",
+        "subStatLabel": "暴击率",
+        "levelTable": {
+          "earlyAtk": [
+            37,
+            42,
+            46,
+            51,
+            56,
+            61,
+            66,
+            70,
+            75,
+            80,
+            85,
+            90,
+            94,
+            99,
+            104,
+            109,
+            114,
+            118,
+            123,
+            154
+          ],
+          "atk": [
+            [
+              20,
+              154
+            ],
+            [
+              30,
+              227
+            ],
+            [
+              40,
+              301
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              60,
+              448
+            ],
+            [
+              70,
+              522
+            ],
+            [
+              80,
+              570
+            ]
+          ],
+          "subStat": [
+            [
+              1,
+              0.096
+            ],
+            [
+              20,
+              0.12
+            ],
+            [
+              30,
+              0.144
+            ],
+            [
+              40,
+              0.168
+            ],
+            [
+              50,
+              0.192
+            ],
+            [
+              60,
+              0.216
+            ],
+            [
+              70,
+              0.24
+            ],
+            [
+              80,
+              0.24
+            ]
+          ],
+          "subStatName": "critRate"
+        },
+        "refinements": {
+          "1": {
+            "effects": [
+              {
+                "stat": "critRate",
+                "value": 0.1,
+                "source": "e8=Q# R1",
+                "note": "孤棋·暴击率"
+              },
+              {
+                "stat": "psycheBonus",
+                "value": 0.16,
+                "source": "e8=Q# R1 魂伤",
+                "note": "孤棋·魂属性伤害"
+              },
+              {
+                "stat": "mentalBonus",
+                "value": 0.16,
+                "source": "e8=Q# R1 心灵伤",
+                "note": "孤棋·心灵伤害"
+              },
+              {
+                "stat": "critDamage",
+                "value": 0.48,
+                "source": "e8=Q# R1 心灵伤触发",
+                "note": "造成心灵伤害时暴伤（25秒）"
+              }
+            ]
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "critRate",
+                "value": 0.125,
+                "source": "e8=Q# R2",
+                "note": "孤棋·暴击率"
+              },
+              {
+                "stat": "psycheBonus",
+                "value": 0.2,
+                "source": "e8=Q# R2 魂伤",
+                "note": "孤棋·魂属性伤害"
+              },
+              {
+                "stat": "mentalBonus",
+                "value": 0.2,
+                "source": "e8=Q# R2 心灵伤",
+                "note": "孤棋·心灵伤害"
+              },
+              {
+                "stat": "critDamage",
+                "value": 0.6,
+                "source": "e8=Q# R2 心灵伤触发",
+                "note": "造成心灵伤害时暴伤（25秒）"
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "critRate",
+                "value": 0.15000000000000002,
+                "source": "e8=Q# R3",
+                "note": "孤棋·暴击率"
+              },
+              {
+                "stat": "psycheBonus",
+                "value": 0.24,
+                "source": "e8=Q# R3 魂伤",
+                "note": "孤棋·魂属性伤害"
+              },
+              {
+                "stat": "mentalBonus",
+                "value": 0.24,
+                "source": "e8=Q# R3 心灵伤",
+                "note": "孤棋·心灵伤害"
+              },
+              {
+                "stat": "critDamage",
+                "value": 0.72,
+                "source": "e8=Q# R3 心灵伤触发",
+                "note": "造成心灵伤害时暴伤（25秒）"
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "critRate",
+                "value": 0.17500000000000002,
+                "source": "e8=Q# R4",
+                "note": "孤棋·暴击率"
+              },
+              {
+                "stat": "psycheBonus",
+                "value": 0.28,
+                "source": "e8=Q# R4 魂伤",
+                "note": "孤棋·魂属性伤害"
+              },
+              {
+                "stat": "mentalBonus",
+                "value": 0.28,
+                "source": "e8=Q# R4 心灵伤",
+                "note": "孤棋·心灵伤害"
+              },
+              {
+                "stat": "critDamage",
+                "value": 0.84,
+                "source": "e8=Q# R4 心灵伤触发",
+                "note": "造成心灵伤害时暴伤（25秒）"
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "critRate",
+                "value": 0.2,
+                "source": "e8=Q# R5",
+                "note": "孤棋·暴击率"
+              },
+              {
+                "stat": "psycheBonus",
+                "value": 0.32,
+                "source": "e8=Q# R5 魂伤",
+                "note": "孤棋·魂属性伤害"
+              },
+              {
+                "stat": "mentalBonus",
+                "value": 0.32,
+                "source": "e8=Q# R5 心灵伤",
+                "note": "孤棋·心灵伤害"
+              },
+              {
+                "stat": "critDamage",
+                "value": 0.96,
+                "source": "e8=Q# R5 心灵伤触发",
+                "note": "造成心灵伤害时暴伤（25秒）"
+              }
+            ]
+          }
+        },
+        "note": "孤棋：暴击率 +10%、魂伤与心灵伤各 +16%、造成心灵伤时暴击伤害 +48%（25 秒）。",
+        "source": "https://www.icy-veins.com/neverness-to-everness/weapons/e8-q ; https://game8.co/games/Neverness-to-Everness/archives/653563"
+      },
+      {
+        "id": "hethereau_keeper",
+        "name": "海特洛的安宁（替代）",
+        "rarity": "S",
+        "arcType": "固态",
+        "subStatLabel": "攻击力%",
+        "levelTable": {
+          "atk": [
+            [
+              20,
+              377
+            ],
+            [
+              30,
+              398
+            ],
+            [
+              40,
+              420
+            ],
+            [
+              50,
+              443
+            ],
+            [
+              60,
+              466
+            ],
+            [
+              70,
+              489
+            ],
+            [
+              80,
+              512
+            ]
+          ],
+          "subStat": [
+            [
+              20,
+              0.11
+            ],
+            [
+              30,
+              0.1375
+            ],
+            [
+              40,
+              0.165
+            ],
+            [
+              50,
+              0.1925
+            ],
+            [
+              60,
+              0.22
+            ],
+            [
+              70,
+              0.2475
+            ],
+            [
+              80,
+              0.275
+            ]
+          ],
+          "subStatName": "attackPercent"
+        },
+        "refinements": {
+          "1": {
+            "effects": [
+              {
+                "stat": "attackPercent",
+                "value": 0.15,
+                "source": "海特洛的安宁 R1",
+                "note": "正义执行者·攻击力"
+              }
+            ]
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "attackPercent",
+                "value": 0.175,
+                "source": "海特洛的安宁 R2",
+                "note": "正义执行者·攻击力"
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "attackPercent",
+                "value": 0.2,
+                "source": "海特洛的安宁 R3",
+                "note": "正义执行者·攻击力"
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "attackPercent",
+                "value": 0.225,
+                "source": "海特洛的安宁 R4",
+                "note": "正义执行者·攻击力"
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "attackPercent",
+                "value": 0.25,
+                "source": "海特洛的安宁 R5",
+                "note": "正义执行者·攻击力"
+              }
+            ]
+          }
+        },
+        "note": "正义执行者：攻击力 +15~25%、对 Boss 伤害 +15~25%（未计入静态乘区），召唤「警官胡须」持续攻击（每次 100~200% 攻击力，30 秒 / 冷却 60 秒）；Lv.80 基础攻击 512、副词条攻击力 +27.5%。",
+        "source": "https://www.icy-veins.com/neverness-to-everness/weapons/hethereaus-keeper ; https://gamewith.net/nte/74447 ; https://mobalytics.gg/neverness-to-everness/weapons"
+      },
+      {
+        "id": "blow_up_crowd",
+        "name": "引爆全场（免费替代）",
+        "rarity": "S",
+        "arcType": "固态",
+        "subStatLabel": "攻击力%",
+        "levelTable": {
+          "atk": [
+            [
+              1,
+              33
+            ],
+            [
+              20,
+              137
+            ],
+            [
+              30,
+              203
+            ],
+            [
+              40,
+              269
+            ],
+            [
+              50,
+              336
+            ],
+            [
+              60,
+              402
+            ],
+            [
+              70,
+              469
+            ],
+            [
+              80,
+              512
+            ]
+          ],
+          "subStat": [
+            [
+              1,
+              0.11
+            ],
+            [
+              20,
+              0.138
+            ],
+            [
+              30,
+              0.165
+            ],
+            [
+              40,
+              0.192
+            ],
+            [
+              50,
+              0.22
+            ],
+            [
+              60,
+              0.248
+            ],
+            [
+              70,
+              0.275
+            ],
+            [
+              80,
+              0.275
+            ]
+          ],
+          "subStatName": "attackPercent"
+        },
+        "refinements": {
+          "1": {
+            "effects": [
+              {
+                "stat": "psycheBonus",
+                "value": 0.12,
+                "source": "引爆全场 R1",
+                "note": "节拍之王·前台魂伤（基础档）"
+              }
+            ]
+          },
+          "2": {
+            "effects": [
+              {
+                "stat": "psycheBonus",
+                "value": 0.13999999999999999,
+                "source": "引爆全场 R2",
+                "note": "节拍之王·前台魂伤（基础档）"
+              }
+            ]
+          },
+          "3": {
+            "effects": [
+              {
+                "stat": "psycheBonus",
+                "value": 0.16,
+                "source": "引爆全场 R3",
+                "note": "节拍之王·前台魂伤（基础档）"
+              }
+            ]
+          },
+          "4": {
+            "effects": [
+              {
+                "stat": "psycheBonus",
+                "value": 0.18,
+                "source": "引爆全场 R4",
+                "note": "节拍之王·前台魂伤（基础档）"
+              }
+            ]
+          },
+          "5": {
+            "effects": [
+              {
+                "stat": "psycheBonus",
+                "value": 0.2,
+                "source": "引爆全场 R5",
+                "note": "节拍之王·前台魂伤（基础档）"
+              }
+            ]
+          }
+        },
+        "note": "节拍之王：后台时前台角色攻击力 +10~14%、造成伤害再叠 +2~3.2%/层（至多4层，切回前台重置）；前台时魂伤 +12~20%、普攻魂伤再叠 +2~3.2%/层（至多10层，切人重置，满层未计入静态值）。Lv.80 基础攻击 512、副词条攻击力 +27.5%。",
+        "source": "https://mobalytics.gg/neverness-to-everness/weapons ; https://gamewith.ai/nte/en/arc/blow-up-the-crowd ; https://allthings.how/blow-up-the-crowd-in-nte-unlock-stats-and-best-users"
+      }
+    ]
+  },
+  "skills": {
+    "schemaVersion": 1,
+    "characterId": 1078,
+    "characterName": "妮夏",
+    "levelCurveSource": "ntestation 微件官方逐级实表（GA_Nitsa_Melee / Skill / UltraSkill / QTE，Lv.1~11），零推算",
+    "lv10Source": "https://www.ntestation.com/api.php?action=query&titles=%E5%BE%AE%E4%BB%B6%3ASliderTable%2F%E5%A6%AE%E5%A4%8F%2F%E6%99%AE%E9%80%9A%E6%94%BB%E5%87%BB%7C%E5%8F%98%E8%BD%A8%E6%8A%80%E8%83%BD%7C%E6%9E%81%E8%BD%A8%E7%BB%88%E7%BB%93%7C%E6%8F%B4%E6%8A%A4%E6%8A%80&prop=revisions&rvprop=content&format=json ; https://www.icy-veins.com/neverness-to-everness/nitsa-profile-skills",
+    "multiplierModifiers": [
+      {
+        "id": "resonance3",
+        "name": "共鸣 3 · 解开「心」的谜题",
+        "skills": [
+          "心渊的囚兽"
+        ],
+        "multiplier": 1.4,
+        "condition": "resonance.level >= 3",
+        "source": "https://yuanaruru.com/nte-wiki/zh-cn/characters/nitsa.md"
+      }
+    ],
+    "correctionLog": [],
+    "segments": [
+      {
+        "formulaGroup": "nitsa-1",
+        "index": 0,
+        "description": "「封锁」一段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.273,
+          0.295,
+          0.318,
+          0.344,
+          0.371,
+          0.401,
+          0.433,
+          0.468,
+          0.505,
+          0.546,
+          0.589
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-1",
+        "index": 1,
+        "description": "「封锁」一段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.693,
+          0.748,
+          0.808,
+          0.873,
+          0.943,
+          1.018,
+          1.1,
+          1.188,
+          1.283,
+          1.385,
+          1.496
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-2",
+        "index": 0,
+        "description": "「封锁」二段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.433,
+          0.468,
+          0.505,
+          0.545,
+          0.589,
+          0.636,
+          0.687,
+          0.742,
+          0.801,
+          0.866,
+          0.935
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-2",
+        "index": 1,
+        "description": "「封锁」二段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.996,
+          1.076,
+          1.162,
+          1.255,
+          1.355,
+          1.463,
+          1.581,
+          1.707,
+          1.844,
+          1.991,
+          2.15
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-3",
+        "index": 0,
+        "description": "「封锁」三段伤害倍率",
+        "displayFormula": "{0}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.379,
+          0.409,
+          0.442,
+          0.477,
+          0.516,
+          0.557,
+          0.601,
+          0.65,
+          0.702,
+          0.758,
+          0.818
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-4",
+        "index": 0,
+        "description": "「封锁」三段伤害倍率（心灵）",
+        "displayFormula": "{0}%*2",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          0.165,
+          0.178,
+          0.192,
+          0.208,
+          0.224,
+          0.242,
+          0.262,
+          0.283,
+          0.305,
+          0.33,
+          0.356
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-5",
+        "index": 0,
+        "description": "「封锁」四段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.298,
+          0.322,
+          0.348,
+          0.375,
+          0.405,
+          0.438,
+          0.473,
+          0.511,
+          0.552,
+          0.596,
+          0.643
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-5",
+        "index": 1,
+        "description": "「封锁」四段伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.756,
+          0.816,
+          0.882,
+          0.952,
+          1.029,
+          1.111,
+          1.2,
+          1.296,
+          1.399,
+          1.511,
+          1.632
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-6",
+        "index": 0,
+        "description": "「封锁」四段伤害倍率（心灵）",
+        "displayFormula": "{0}%*8",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          0.089,
+          0.096,
+          0.104,
+          0.112,
+          0.121,
+          0.131,
+          0.141,
+          0.153,
+          0.165,
+          0.178,
+          0.192
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-7",
+        "index": 0,
+        "description": "「封锁」五段伤害倍率",
+        "displayFormula": "{0}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.706,
+          0.762,
+          0.823,
+          0.889,
+          0.961,
+          1.037,
+          1.12,
+          1.21,
+          1.307,
+          1.411,
+          1.524
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-8",
+        "index": 0,
+        "description": "「封锁」五段伤害倍率（心灵）",
+        "displayFormula": "{0}%",
+        "category": "普通攻击",
+        "skillName": "封锁",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          1.029,
+          1.111,
+          1.2,
+          1.296,
+          1.4,
+          1.512,
+          1.633,
+          1.764,
+          1.905,
+          2.057,
+          2.222
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-9",
+        "index": 0,
+        "description": "下落攻击伤害倍率",
+        "displayFormula": "{0}%",
+        "category": "普通攻击",
+        "skillName": "施压",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.29,
+          0.313,
+          0.338,
+          0.365,
+          0.395,
+          0.426,
+          0.46,
+          0.497,
+          0.537,
+          0.58,
+          0.626
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-10",
+        "index": 0,
+        "description": "极限反击伤害倍率",
+        "displayFormula": "{0}%",
+        "category": "普通攻击",
+        "skillName": "弃兵",
+        "attribute": "魂",
+        "levelMultipliers": [
+          1.778,
+          1.92,
+          2.074,
+          2.24,
+          2.419,
+          2.612,
+          2.821,
+          3.047,
+          3.291,
+          3.554,
+          3.839
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-11",
+        "index": 0,
+        "description": "「诱发恐惧」伤害倍率",
+        "displayFormula": "{0}%+{1}%+{2}%+{3}%",
+        "category": "变轨技能",
+        "skillName": "诱发恐惧",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.599,
+          0.647,
+          0.699,
+          0.755,
+          0.815,
+          0.88,
+          0.951,
+          1.027,
+          1.109,
+          1.197,
+          1.293
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-11",
+        "index": 1,
+        "description": "「诱发恐惧」伤害倍率",
+        "displayFormula": "{0}%+{1}%+{2}%+{3}%",
+        "category": "变轨技能",
+        "skillName": "诱发恐惧",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.503,
+          0.543,
+          0.587,
+          0.634,
+          0.684,
+          0.739,
+          0.798,
+          0.862,
+          0.931,
+          1.005,
+          1.086
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-11",
+        "index": 2,
+        "description": "「诱发恐惧」伤害倍率",
+        "displayFormula": "{0}%+{1}%+{2}%+{3}%",
+        "category": "变轨技能",
+        "skillName": "诱发恐惧",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.623,
+          0.673,
+          0.727,
+          0.785,
+          0.848,
+          0.915,
+          0.989,
+          1.068,
+          1.153,
+          1.245,
+          1.345
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-11",
+        "index": 3,
+        "description": "「诱发恐惧」伤害倍率",
+        "displayFormula": "{0}%+{1}%+{2}%+{3}%",
+        "category": "变轨技能",
+        "skillName": "诱发恐惧",
+        "attribute": "魂",
+        "levelMultipliers": [
+          1.271,
+          1.373,
+          1.482,
+          1.601,
+          1.729,
+          1.868,
+          2.017,
+          2.178,
+          2.353,
+          2.541,
+          2.744
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-12",
+        "index": 0,
+        "description": "「超共感」伤害倍率",
+        "displayFormula": "{0}%*2",
+        "category": "变轨技能",
+        "skillName": "超共感",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.489,
+          0.528,
+          0.57,
+          0.616,
+          0.665,
+          0.719,
+          0.776,
+          0.838,
+          0.905,
+          0.978,
+          1.056
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-13",
+        "index": 0,
+        "description": "「超共感」伤害倍率（心灵）",
+        "displayFormula": "{0}%",
+        "category": "变轨技能",
+        "skillName": "超共感",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          0.85,
+          0.918,
+          0.991,
+          1.071,
+          1.156,
+          1.249,
+          1.349,
+          1.457,
+          1.573,
+          1.699,
+          1.835
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-14",
+        "index": 0,
+        "description": "「显现惧形」一段伤害倍率",
+        "displayFormula": "{0}%*2+{1}%",
+        "category": "变轨技能",
+        "skillName": "显现惧形",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.475,
+          0.513,
+          0.554,
+          0.598,
+          0.646,
+          0.698,
+          0.754,
+          0.814,
+          0.879,
+          0.95,
+          1.025
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-14",
+        "index": 1,
+        "description": "「显现惧形」一段伤害倍率",
+        "displayFormula": "{0}%*2+{1}%",
+        "category": "变轨技能",
+        "skillName": "显现惧形",
+        "attribute": "魂",
+        "levelMultipliers": [
+          2.658,
+          2.871,
+          3.1,
+          3.348,
+          3.616,
+          3.905,
+          4.218,
+          4.555,
+          4.92,
+          5.313,
+          5.738
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-15",
+        "index": 0,
+        "description": "「显现惧形」二段伤害倍率",
+        "displayFormula": "{0}%*5",
+        "category": "变轨技能",
+        "skillName": "显现惧形",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.847,
+          0.915,
+          0.988,
+          1.067,
+          1.152,
+          1.245,
+          1.344,
+          1.452,
+          1.568,
+          1.693,
+          1.829
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-16",
+        "index": 0,
+        "description": "「显现惧形」三段伤害倍率（心灵）",
+        "displayFormula": "{0}%",
+        "category": "变轨技能",
+        "skillName": "显现惧形",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          4.233,
+          4.572,
+          4.937,
+          5.332,
+          5.759,
+          6.22,
+          6.717,
+          7.255,
+          7.835,
+          8.462,
+          9.139
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-17",
+        "index": 0,
+        "description": "「将军」伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "变轨技能",
+        "skillName": "将军",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.566,
+          0.611,
+          0.66,
+          0.713,
+          0.77,
+          0.832,
+          0.898,
+          0.97,
+          1.048,
+          1.131,
+          1.222
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-17",
+        "index": 1,
+        "description": "「将军」伤害倍率",
+        "displayFormula": "{0}%+{1}%",
+        "category": "变轨技能",
+        "skillName": "将军",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.274,
+          0.296,
+          0.32,
+          0.345,
+          0.373,
+          0.403,
+          0.435,
+          0.47,
+          0.507,
+          0.548,
+          0.592
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-18",
+        "index": 0,
+        "description": "「将军」伤害倍率（心灵）",
+        "displayFormula": "{0}%*5+{1}%",
+        "category": "变轨技能",
+        "skillName": "将军",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          0.045,
+          0.049,
+          0.052,
+          0.057,
+          0.061,
+          0.066,
+          0.071,
+          0.077,
+          0.083,
+          0.09,
+          0.097
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-18",
+        "index": 1,
+        "description": "「将军」伤害倍率（心灵）",
+        "displayFormula": "{0}%*5+{1}%",
+        "category": "变轨技能",
+        "skillName": "将军",
+        "attribute": "心灵",
+        "levelMultipliers": [
+          0.301,
+          0.325,
+          0.351,
+          0.379,
+          0.41,
+          0.442,
+          0.478,
+          0.516,
+          0.557,
+          0.602,
+          0.65
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-19",
+        "index": 0,
+        "description": "「心灵的破绽」凝实情感额外伤害倍率",
+        "displayFormula": "{0}%×凝实情感层数",
+        "category": "变轨技能",
+        "skillName": "心灵的破绽",
+        "attribute": "魂",
+        "levelMultipliers": [
+          3.142,
+          3.393,
+          3.665,
+          3.958,
+          4.275,
+          4.617,
+          4.986,
+          5.385,
+          5.816,
+          6.281,
+          6.783
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-22",
+        "index": 0,
+        "description": "「将军」每层凝实情感额外伤害倍率（心灵）",
+        "displayFormula": "{0}%×凝实情感层数",
+        "category": "变轨技能",
+        "skillName": "将军",
+        "attribute": "心灵",
+        "stackByCondensed": true,
+        "levelMultipliers": [
+          2.1445,
+          2.3161,
+          2.5013,
+          2.7015,
+          2.9176,
+          3.151,
+          3.4031,
+          3.6753,
+          3.9693,
+          4.2869,
+          4.6298
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-20",
+        "index": 0,
+        "description": "「心渊的囚兽」伤害倍率",
+        "displayFormula": "{0}%*6+{1}%",
+        "category": "极轨终结",
+        "skillName": "心渊的囚兽",
+        "attribute": "魂",
+        "levelMultipliers": [
+          0.34,
+          0.367,
+          0.397,
+          0.428,
+          0.463,
+          0.5,
+          0.54,
+          0.583,
+          0.629,
+          0.68,
+          0.734
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-20",
+        "index": 1,
+        "description": "「心渊的囚兽」伤害倍率",
+        "displayFormula": "{0}%*6+{1}%",
+        "category": "极轨终结",
+        "skillName": "心渊的囚兽",
+        "attribute": "魂",
+        "levelMultipliers": [
+          2.043,
+          2.206,
+          2.383,
+          2.574,
+          2.779,
+          3.002,
+          3.242,
+          3.501,
+          3.781,
+          4.084,
+          4.411
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-24",
+        "index": 0,
+        "description": "「心渊的囚兽」焕然的决心每层额外伤害倍率（心灵）",
+        "displayFormula": "{0}%×焕然层数×共鸣3倍率",
+        "category": "极轨终结",
+        "skillName": "心渊的囚兽",
+        "attribute": "心灵",
+        "stackByResolve": true,
+        "levelMultipliers": [
+          2.0049,
+          2.1653,
+          2.3385,
+          2.5256,
+          2.7276,
+          2.9459,
+          3.1815,
+          3.436,
+          3.7109,
+          4.0078,
+          4.3284
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-23",
+        "index": 0,
+        "description": "「心渊的囚兽」重塑的自我每层额外伤害倍率（魂）",
+        "displayFormula": "{0}%×重塑层数×共鸣3倍率",
+        "category": "极轨终结",
+        "skillName": "心渊的囚兽",
+        "attribute": "魂",
+        "stackByReforged": true,
+        "levelMultipliers": [
+          2.775,
+          2.997,
+          3.2368,
+          3.4957,
+          3.7754,
+          4.0774,
+          4.4036,
+          4.7559,
+          5.1363,
+          5.5472,
+          5.991
+        ]
+      },
+      {
+        "formulaGroup": "nitsa-21",
+        "index": 0,
+        "description": "「最后的拼图」伤害倍率",
+        "displayFormula": "{0}%",
+        "category": "援护技",
+        "skillName": "最后的拼图",
+        "attribute": "魂",
+        "levelMultipliers": [
+          2,
+          2.16,
+          2.333,
+          2.519,
+          2.721,
+          2.939,
+          3.174,
+          3.428,
+          3.702,
+          3.998
+        ]
+      }
+    ]
+  }
+}
